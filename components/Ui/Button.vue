@@ -1,89 +1,42 @@
 <script setup lang="ts">
-const props = withDefaults(
-  defineProps<{
-    size?: "sm" | "md" | "lg" | "xl";
-    block?: boolean;
-    style?: "outline" | "primary" | "secondary";
-    label?: string;
-    href?: string;
-    icon?: string;
-    disabled?: boolean;
-  }>(),
-  {
-    size: "lg",
-    style: "primary",
-    block: false,
-    disabled: false,
-  }
-);
+// Eine Schnittstelle für Links und Aktionen. Varianten und Größen werden nur einmal definiert.
+const props = withDefaults(defineProps<{
+  size?: 'sm' | 'md' | 'lg' | 'xl'
+  block?: boolean
+  style?: 'outline' | 'primary' | 'secondary'
+  label?: string
+  href?: string
+  icon?: string
+  disabled?: boolean
+}>(), { size: 'lg', style: 'primary', block: false, disabled: false })
 
-const isLink = computed(() => !!props.href && !props.disabled);
+const sizes = {
+  sm: 'px-3 py-1.5 text-xs', md: 'px-4 py-2 text-sm',
+  lg: 'px-5 py-3 text-base', xl: 'px-6 py-3.5 text-lg'
+}
+const variants = {
+  primary: 'border-primary bg-primary text-surface hover:bg-primary/90',
+  secondary: 'border-line bg-surface-hover text-foreground hover:border-primary',
+  outline: 'border-primary bg-surface text-primary hover:bg-surface-hover'
+}
+
+// Ein deaktivierter Link wird als echter, nicht anklickbarer Button ausgegeben.
+const isLink = computed(() => Boolean(props.href && !props.disabled))
+const NuxtLink = resolveComponent('NuxtLink')
+const tag = computed(() => isLink.value ? NuxtLink : 'button')
+const elementProps = computed(() => isLink.value
+  ? { to: props.href }
+  : { type: 'button', disabled: props.disabled })
 </script>
 
 <template>
-  <!-- Wenn href vorhanden und nicht disabled: Link -->
-  <NuxtLink
-    v-if="isLink"
-    :to="props.href"
-    class="inline-flex items-center justify-center rounded border-2 text-center font-bold transition focus:ring-2 ring-offset-2 ring-primary"
-    :class="{
-      // Size Classes
-      'px-2 py-1 text-xs': props.size === 'sm',
-      'px-4 py-2 text-sm': props.size === 'md',
-      'px-7 py-3 text-base': props.size === 'lg',
-      'px-9 py-4 text-lg': props.size === 'xl',
-
-      // Width Control
-      'w-full': props.block,
-      'sm:w-fit': !props.block,
-
-      // Style Classes (barriereärmere Varianten)
-      'bg-white text-primary border-primary hover:bg-primary/10':
-        props.style === 'primary',
-      'bg-white text-secondary border-secondary hover:bg-secondary/10':
-        props.style === 'secondary',
-      'bg-white text-secondary border-primary hover:bg-primary/10':
-        props.style === 'outline',
-    }"
+  <component
+    :is="tag"
+    v-bind="elementProps"
+    class="inline-flex min-w-0 max-w-full items-center justify-center gap-2 whitespace-normal rounded-md border text-center font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50"
+    :class="[sizes[props.size], variants[props.style], props.block ? 'w-full' : 'sm:w-fit']"
   >
-    <span v-if="props.icon" class="mr-2" aria-hidden="true">
-      <img :src="props.icon" alt="" class="w-5 h-5" />
-    </span>
-    {{ props.label }}
-  </NuxtLink>
-
-  <!-- Wenn kein href oder disabled: echtes Button-Element -->
-  <button
-    v-else
-    type="button"
-    class="inline-flex items-center justify-center rounded border-2 text-center font-bold transition focus:ring-2 ring-offset-2 ring-primary"
-    :class="{
-      // Size Classes
-      'px-2 py-1 text-xs': props.size === 'sm',
-      'px-4 py-2 text-sm': props.size === 'md',
-      'px-7 py-3 text-base': props.size === 'lg',
-      'px-9 py-4 text-lg': props.size === 'xl',
-
-      // Width Control
-      'w-full': props.block,
-      'sm:w-fit': !props.block,
-
-      // Disabled State
-      'opacity-50 cursor-not-allowed': props.disabled,
-
-      // Style Classes
-      'bg-white text-primary border-primary hover:bg-primary/10':
-        props.style === 'primary',
-      'bg-white text-secondary border-secondary hover:bg-secondary/10':
-        props.style === 'secondary',
-      'bg-white text-secondary border-primary hover:bg-primary/10':
-        props.style === 'outline',
-    }"
-    :disabled="props.disabled"
-  >
-    <span v-if="props.icon" class="mr-2" aria-hidden="true">
-      <img :src="props.icon" alt="" class="w-5 h-5" />
-    </span>
-    {{ props.label }}
-  </button>
+    <img v-if="props.icon" :src="props.icon" alt="" class="h-5 w-5 shrink-0" aria-hidden="true" />
+    <span class="min-w-0">{{ props.label }}</span>
+  </component>
 </template>

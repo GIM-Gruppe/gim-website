@@ -1,9 +1,8 @@
 <script setup lang="ts">
+// Leistungsseite: SEO und sämtliche redaktionellen Inhalte bleiben in data/pages/services/.
 import { useSeoMeta } from '~/composables/seo'
 import { cmsInline } from '~/utils/cms-html'
 import page from '~/data/pages/services/kis-guard.json'
-
-definePageMeta({ documentDriven: { page: false, surround: false } })
 
 useSeoMeta(page.seo.title, page.seo.description)
 </script>
@@ -12,7 +11,7 @@ useSeoMeta(page.seo.title, page.seo.description)
   <div>
     <Breadcrumbs :items="[
       { label: 'Leistungen', to: '/services' },
-      { label: 'KIS GUARD' }
+      { label: 'KIS-Guard' }
     ]" />
 
     <ServiceLead
@@ -26,21 +25,22 @@ useSeoMeta(page.seo.title, page.seo.description)
       :image-alt="page.hero.imageAlt"
     />
 
-    <LayoutContainer as="section" bottomMargin>
-      <div class="rounded-[2rem] bg-gray-50 px-6 py-10 md:px-10">
+    <!-- CMS-Abschnitt: resilience. -->
+    <section class="bg-surface-muted">
+      <LayoutContainer class="section-space" v-reveal>
         <div class="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
           <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-secondary">{{ page.resilience.eyebrow }}</p>
+            <p class="section-eyebrow">{{ page.resilience.eyebrow }}</p>
             <h2 class="mt-3 font-semibold">{{ page.resilience.title }}</h2>
-            <div class="mt-6 space-y-4 text-secondary leading-relaxed">
+            <div class="mt-6 editorial-copy">
               <p v-html="cmsInline(page.resilience.paragraph)"></p>
               <p v-html="cmsInline(page.resilience.paragraph2)"></p>
             </div>
 
-            <div class="mt-8 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-              <p class="text-sm font-semibold uppercase tracking-[0.18em] text-primary">{{ page.resilience.eyebrow2 }}</p>
-              <h3 class="mt-2 font-semibold text-xl">{{ page.resilience.subheading }}</h3>
-              <div class="mt-4 space-y-4 text-secondary leading-relaxed">
+            <div class="mt-8 rounded-lg bg-surface p-6 border border-line">
+              <p class="section-eyebrow">{{ page.resilience.eyebrow2 }}</p>
+              <h3 class="mt-3">{{ page.resilience.subheading }}</h3>
+              <div class="mt-4 editorial-copy">
                 <p>{{ page.resilience.paragraph3 }}</p>
                 <p v-html="cmsInline(page.resilience.paragraph4)"></p>
               </div>
@@ -49,21 +49,21 @@ useSeoMeta(page.seo.title, page.seo.description)
           <LightboxImage
             :src="page.resilience.image"
             :alt="page.resilience.imageAlt"
-            img-class="w-full rounded-[1.75rem] bg-white object-cover shadow-sm"
-            button-class="w-full rounded-[1.75rem]"
+            img-class="w-full rounded-lg bg-surface object-cover"
+            button-class="w-full rounded-lg"
           />
         </div>
 
         <div class="mt-10">
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">{{ page.resilience.eyebrow3 }}</p>
+          <p class="section-eyebrow">{{ page.resilience.eyebrow3 }}</p>
           <div class="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             <article
               v-for="feature in page.resilience.solutionFeatures"
               :key="feature.title"
-              class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5"
+              class="rounded-lg bg-surface p-6 border border-line"
             >
-              <h3 class="font-semibold leading-snug text-xl hyphens-auto break-words">{{ feature.title }}</h3>
-              <ul class="mt-4 space-y-3 text-sm text-secondary leading-relaxed">
+              <h3>{{ feature.title }}</h3>
+              <ul class="mt-4 space-y-3 leading-relaxed">
                 <li v-for="point in feature.points" :key="point" class="flex gap-2">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                   <span>{{ point }}</span>
@@ -72,12 +72,13 @@ useSeoMeta(page.seo.title, page.seo.description)
             </article>
           </div>
         </div>
-      </div>
-    </LayoutContainer>
+      </LayoutContainer>
+    </section>
 
-    <LayoutContainer as="section" bottomMargin>
+    <!-- CMS-Abschnitt: capabilities. -->
+    <LayoutContainer as="section" class="section-space" v-reveal>
       <div class="max-w-4xl">
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-secondary">{{ page.capabilities.eyebrow }}</p>
+        <p class="section-eyebrow">{{ page.capabilities.eyebrow }}</p>
         <h2 class="mt-3 font-semibold">{{ page.capabilities.title }}</h2>
         <p class="mt-5 text-secondary leading-relaxed" v-html="cmsInline(page.capabilities.paragraph)"></p>
       </div>
@@ -86,7 +87,7 @@ useSeoMeta(page.seo.title, page.seo.description)
         <article
           v-for="capability in page.capabilities.capabilities"
           :key="capability.title"
-          class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm"
+          class="rounded-lg border border-line bg-surface p-6"
         >
           <h3 class="font-semibold">{{ capability.title }}</h3>
           <p class="mt-3 text-secondary leading-relaxed">{{ capability.text }}</p>
@@ -94,17 +95,18 @@ useSeoMeta(page.seo.title, page.seo.description)
       </div>
     </LayoutContainer>
 
-    <section class="bg-gray-50 py-12 md:py-16 lg:py-20">
-      <LayoutContainer>
+    <!-- CMS-Abschnitt: audience. -->
+    <section class="bg-surface-muted">
+      <LayoutContainer class="section-space">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
           <LightboxImage
             :src="page.audience.image"
             :alt="page.audience.imageAlt"
-            img-class="w-full rounded-[1.75rem] bg-white object-cover shadow-sm"
-            button-class="w-full rounded-[1.75rem]"
+            img-class="w-full rounded-lg bg-surface object-cover"
+            button-class="w-full rounded-lg"
           />
           <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-secondary">{{ page.audience.eyebrow }}</p>
+            <p class="section-eyebrow">{{ page.audience.eyebrow }}</p>
             <h2 class="mt-3 font-semibold">{{ page.audience.title }}</h2>
             <p class="mt-5 text-secondary leading-relaxed" v-html="cmsInline(page.audience.paragraph)"></p>
             <ul class="mt-6 space-y-3 text-secondary leading-relaxed">
@@ -121,12 +123,13 @@ useSeoMeta(page.seo.title, page.seo.description)
       </LayoutContainer>
     </section>
 
-    <LayoutContainer as="section" topMargin bottomMargin>
+    <!-- CMS-Abschnitt: security. -->
+    <LayoutContainer as="section" class="section-space" v-reveal>
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.85fr)] lg:items-center">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-secondary">{{ page.security.eyebrow }}</p>
+          <p class="section-eyebrow">{{ page.security.eyebrow }}</p>
           <h2 class="mt-3 font-semibold">{{ page.security.title }}</h2>
-          <div class="mt-6 space-y-4 text-secondary leading-relaxed">
+          <div class="mt-6 editorial-copy">
             <p v-html="cmsInline(page.security.paragraph)"></p>
             <p v-html="cmsInline(page.security.paragraph2)"></p>
           </div>
@@ -134,8 +137,8 @@ useSeoMeta(page.seo.title, page.seo.description)
         <LightboxImage
           :src="page.security.image"
           :alt="page.security.imageAlt"
-          img-class="w-full rounded-[1.75rem] bg-white object-cover shadow-sm"
-          button-class="w-full rounded-[1.75rem]"
+          img-class="w-full rounded-lg bg-surface object-cover"
+          button-class="w-full rounded-lg"
         />
       </div>
     </LayoutContainer>
@@ -149,11 +152,12 @@ useSeoMeta(page.seo.title, page.seo.description)
 
     <FaqAccordion :title="page.faq.title" :items="page.faq.items" />
 
-    <LayoutContainer as="section" class="pb-16 md:pb-20 lg:pb-24">
-      <div class="border-t border-black/10 pt-8 md:flex md:items-center md:justify-between md:gap-8">
+    <!-- CMS-Abschnitt: cta. -->
+    <LayoutContainer as="section" v-reveal class="pb-12 md:pb-16">
+      <div class="border-t border-line pt-8 md:flex md:items-center md:justify-between md:gap-8">
         <div class="max-w-3xl">
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-primary">{{ page.cta.eyebrow }}</p>
-          <p class="mt-3 text-lg font-semibold leading-snug md:text-xl" v-html="cmsInline(page.cta.paragraph)"></p>
+          <h2>{{ page.cta.eyebrow }}</h2>
+          <p class="mt-5" v-html="cmsInline(page.cta.paragraph)"></p>
           <p class="mt-3 text-secondary leading-relaxed" v-html="cmsInline(page.cta.paragraph2)"></p>
         </div>
         <div class="mt-6 shrink-0 md:mt-0">

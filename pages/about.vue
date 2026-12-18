@@ -1,241 +1,68 @@
 <script setup lang="ts">
+// Unternehmensseite mit CMS-gepflegten Texten, Bildern und Teamliste.
 import { useSeoMeta } from '~/composables/seo'
 import data from '~/content/aboutus/content.json'
 
-definePageMeta({ documentDriven: { page: false, surround: false } })
 useSeoMeta(data.seo.title, data.seo.description)
 </script>
 
 <template>
   <div>
+    <Breadcrumbs :items="[{ label: 'Über uns' }]" />
     <LayoutContainer>
-      <div class="bg-white">
-        <!-- WICHTIG: kein weiteres <main> hier, das gibt es schon im Layout -->
-        <div class="isolate">
-          <!-- Hero section -->
-          <section
-            class="relative isolate -z-10"
-            aria-labelledby="about-hero-title"
-          >
-            <div class="overflow-hidden">
-              <div
-                class="mx-auto max-w-7xl pb-32 pt-8 sm:pt-16 lg:pt-24"
-              >
-                <div
-                  class="mx-auto max-w-2xl gap-x-6 lg:mx-0 lg:flex lg:max-w-none lg:items-center"
-                >
-                  <div class="w-full max-w-xl lg:shrink-1 xl:max-w-2xl">
-                    <!-- Das zentrale h1 der Seite -->
-                    <h1
-                      id="about-hero-title"
-                      class="font-semibold tracking-tight text-primary"
-                    >
-                      {{ data?.intro.title }}
-                    </h1>
-                    <p
-                      class="relative mt-6 leading-8 text-secondary sm:max-w-md lg:max-w-none"
-                    >
-                      {{ data?.intro.subtitle }}
-                    </p>
-                  </div>
+      <PageIntro title-id="about-hero-title" eyebrow="GIM GmbH" :title="data.intro.title">
+        <p>{{ data.intro.subtitle }}</p>
+        <template v-if="data.intro.images.length" #media>
+          <div class="grid grid-cols-2 gap-3">
+            <LightboxImage v-for="(image, index) in data.intro.images" :key="index"
+              :src="image.image" :alt="image.imagealt"
+              :class="index === 0 ? 'col-span-2' : ''"
+              :img-class="index === 0 ? 'aspect-[16/7] w-full rounded-lg object-cover' : 'aspect-[4/3] w-full rounded-lg object-cover'"
+              button-class="w-full rounded-lg" />
+          </div>
+        </template>
+      </PageIntro>
 
-                  <!-- Bildgruppe -->
-                  <div
-                    class="mt-14 flex justify-end gap-8 sm:-mt-44 sm:justify-start sm:pl-20 lg:mt-0 lg:pl-0"
-                  >
-                    <div
-                      class="ml-auto w-44 flex-none space-y-8 pt-32 sm:ml-0 sm:pt-80 lg:order-last lg:pt-36 xl:order-none xl:pt-80"
-                    >
-                      <div class="relative">
-                        <LightboxImage
-                          :src="data.intro.images[0]?.image"
-                          :alt="data.intro.images[0]?.imagealt"
-                          img-class="aspect-[2/3] w-full rounded-xl bg-gray-900/5 object-cover shadow-lg"
-                          button-class="w-full rounded-xl"
-                          loading="lazy"
-                        />
-                        <div
-                          class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-gray-900/10"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                    <div
-                      class="mr-auto w-44 flex-none space-y-8 sm:mr-0 sm:pt-52 lg:pt-36"
-                    >
-                      <div class="relative">
-                        <LightboxImage
-                          :src="data.intro.images[1]?.image"
-                          :alt="data.intro.images[1]?.imagealt"
-                          img-class="aspect-[2/3] w-full rounded-xl bg-gray-900/5 object-cover shadow-lg"
-                          button-class="w-full rounded-xl"
-                          loading="lazy"
-                        />
-                        <div
-                          class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-gray-900/10"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <div class="relative">
-                        <LightboxImage
-                          :src="data.intro.images[2]?.image"
-                          :alt="data.intro.images[2]?.imagealt"
-                          img-class="aspect-[2/3] w-full rounded-xl bg-gray-900/5 object-cover shadow-lg"
-                          button-class="w-full rounded-xl"
-                          loading="lazy"
-                        />
-                        <div
-                          class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-gray-900/10"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <!-- Die CMS-Textspalten bleiben in ihrer ursprünglichen Reihenfolge erhalten. -->
+      <section v-reveal class="section-space border-t border-line" aria-labelledby="mission-title">
+        <h2 id="mission-title">{{ data.mission.title }}</h2>
+        <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
+          <div v-for="(blocks, index) in [data.mission.leftBlocks, data.mission.rightBlocks]" :key="index" class="space-y-7">
+            <div v-for="block in blocks" :key="block.title">
+              <h3>{{ block.title }}</h3>
+              <p class="mt-3">{{ block.text }}</p>
             </div>
-          </section>
-
-          <!-- Mission / Textblöcke -->
-          <section
-            class="mx-auto -mt-12 max-w-7xl px-6 sm:mt-0 lg:px-8 xl:-mt-8"
-            aria-labelledby="mission-title"
-          >
-            <div class="mx-auto max-w-4xl lg:mx-0 lg:max-w-full">
-              <!-- h2 statt h1, da wir oben schon ein Seitentitel-h1 haben -->
-              <h2
-                id="mission-title"
-                class="font-bold tracking-tight text-primary"
-              >
-                {{ data?.mission.title }}
-              </h2>
-              <div
-                class="mt-6 lg:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-8"
-              >
-                <!-- Left blocks -->
-                <div class="leading-8 text-secondary">
-                  <div
-                    v-for="block in data.mission.leftBlocks"
-                    :key="block.title"
-                    class="mb-6"
-                  >
-                    <h3 class="font-semibold mb-2">
-                      {{ block.title }}
-                    </h3>
-                    <p>{{ block.text }}</p>
-                  </div>
-                </div>
-                <!-- Right blocks -->
-                <div class="leading-8 text-secondary lg:mt-[50%]">
-                  <div
-                    v-for="block in data.mission.rightBlocks"
-                    :key="block.title"
-                    class="mb-6"
-                  >
-                    <h3 class="font-semibold mb-2">
-                      {{ block.title }}
-                    </h3>
-                    <p>{{ block.text }}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Image section -->
-          <section
-            class="mt-32 sm:mt-40 xl:mx-auto xl:max-w-7xl xl:px-8"
-            aria-label="Team und Arbeitsumgebung"
-          >
-            <LightboxImage
-              :src="data?.breakImage"
-              :alt="data.breakImageAlt"
-              img-class="aspect-[5/2] w-full object-cover xl:rounded-3xl"
-              button-class="w-full xl:rounded-3xl"
-              loading="lazy"
-            />
-          </section>
-
-          <!-- Values section -->
-          <section
-            class="mx-auto mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8"
-            aria-labelledby="values-title"
-          >
-            <div class="mx-auto max-w-2xl lg:mx-0">
-              <h2
-                id="values-title"
-                class="font-semibold tracking-tight text-primary"
-              >
-                {{ data?.gruende.title }}
-              </h2>
-              <p class="mt-6 leading-8 text-secondary">
-                {{ data?.gruende.subtitle }}
-              </p>
-            </div>
-            <dl
-              class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 text-base leading-7 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3"
-            >
-              <div
-                v-for="value in data?.gruende.gruende"
-                :key="value.title"
-              >
-                <dt class="font-semibold text-primary">
-                  {{ value.title }}
-                </dt>
-                <dd class="mt-1 text-secondary">
-                  {{ value.description }}
-                </dd>
-              </div>
-            </dl>
-          </section>
-
-          <!-- Team section -->
-          <section
-            class="mx-auto mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8"
-            aria-labelledby="team-title"
-          >
-            <div class="mx-auto max-w-2xl lg:mx-0">
-              <h2
-                id="team-title"
-                class="font-bold tracking-tight text-primary"
-              >
-                {{ data?.team.title }}
-              </h2>
-              <p class="mt-6 leading-8 text-secondary">
-                {{ data?.team.subtitle }}
-              </p>
-            </div>
-            <ul
-              role="list"
-              class="mx-auto mt-20 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-16 text-center sm:grid-cols-3 md:grid-cols-4 lg:mx-0 lg:max-w-none lg:grid-cols-5 xl:grid-cols-6"
-            >
-              <li
-                v-for="person in data?.team.persons"
-                :key="person.name"
-                class="flex flex-col items-center text-center"
-              >
-                <LightboxImage
-                  :src="person.image"
-                  :alt="person.name"
-                  img-class="h-24 w-24 rounded-full"
-                  button-class="h-24 w-24 rounded-full"
-                  loading="lazy"
-                />
-
-                <p
-                  class="mt-6 w-full text-center text-base font-semibold leading-7 tracking-tight text-gray-900"
-                >
-                  {{ person.name }}
-                </p>
-
-                <div class="w-full text-center text-sm leading-6 text-gray-600">
-                  {{ person.position }}
-                </div>
-              </li>
-            </ul>
-          </section>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section v-reveal aria-label="Team und Arbeitsumgebung">
+        <LightboxImage :src="data.breakImage" :alt="data.breakImageAlt" img-class="aspect-[5/2] w-full rounded-lg object-cover" button-class="w-full rounded-lg" />
+      </section>
+
+      <section v-reveal class="section-space" aria-labelledby="values-title">
+        <h2 id="values-title">{{ data.gruende.title }}</h2>
+        <p class="mt-4 max-w-3xl">{{ data.gruende.subtitle }}</p>
+        <dl class="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+          <div v-for="value in data.gruende.gruende" :key="value.title" class="border-t border-line pt-5">
+            <dt class="card-title">{{ value.title }}</dt>
+            <dd class="mt-3">{{ value.description }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Teamliste: alle CMS-Einträge und deren Bilder bleiben vorhanden. -->
+      <section v-reveal class="section-space border-t border-line" aria-labelledby="team-title">
+        <h2 id="team-title">{{ data.team.title }}</h2>
+        <p class="mt-4 max-w-3xl">{{ data.team.subtitle }}</p>
+        <ul class="mt-8 grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <li v-for="person in data.team.persons" :key="person.name" class="flex flex-col items-center text-center">
+            <LightboxImage :src="person.image" :alt="person.name" img-class="h-28 w-28 rounded-full object-cover" button-class="h-28 w-28 rounded-full" />
+            <p class="mt-4 font-semibold text-foreground">{{ person.name }}</p>
+            <p class="mt-1 text-sm text-muted">{{ person.position }}</p>
+          </li>
+        </ul>
+      </section>
     </LayoutContainer>
   </div>
 </template>

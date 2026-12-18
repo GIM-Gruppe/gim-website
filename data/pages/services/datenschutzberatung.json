@@ -59,13 +59,12 @@
       {
         "id": "XS",
         "name": "Datenschutz Basis",
-        "audience": "Für Unternehmen mit 1–5 Mitarbeitenden",
+        "audience": "1–5",
         "price": "89,00 €",
         "priceNote": "netto / Monat",
-        "facts": [
-          "30 Minuten Beratung pro Monat inklusive",
-          "Einmaliges Onboarding: 249,00 € netto"
-        ],
+        "consultation": "30 Minuten",
+        "onboarding": "249,00 €",
+        "term": "6 Monate",
         "paragraphs": [
           "Der unkomplizierte Einstieg in einen professionell organisierten Datenschutz.",
           "Das XS-Paket eignet sich für kleinere Unternehmen, die ihre grundlegenden Datenschutzanforderungen strukturiert umsetzen möchten und bei Fragen einen festen Ansprechpartner benötigen."
@@ -81,20 +80,17 @@
           "Unterstützung bei Auskunfts- und Löschanfragen",
           "30 Minuten persönliche Datenschutzberatung pro Monat"
         ],
-        "term": "Mindestvertragslaufzeit: 6 Monate",
-        "ctaLabel": "Jetzt XS-Paket anfragen",
-        "badge": ""
+        "ctaLabel": "Jetzt XS-Paket anfragen"
       },
       {
         "id": "S",
         "name": "Datenschutz Komfort",
-        "audience": "Für Unternehmen mit 6–19 Mitarbeitenden",
+        "audience": "6–19",
         "price": "129,00 €",
         "priceNote": "netto / Monat",
-        "facts": [
-          "1 Stunde Beratung pro Monat inklusive",
-          "Einmaliges Onboarding: 349,00 € netto"
-        ],
+        "consultation": "1 Stunde",
+        "onboarding": "349,00 €",
+        "term": "6 Monate",
         "paragraphs": [
           "Laufende Datenschutzbetreuung für kleine und mittelständische Unternehmen, die mehr als eine reine Vorlagensammlung benötigen.",
           "Wir unterstützen Sie bei der praktischen Umsetzung des Datenschutzes und stehen Ihnen kontinuierlich als Ansprechpartner zur Verfügung."
@@ -112,20 +108,17 @@
           "Unterstützung bei neuen digitalen Prozessen und Systemen",
           "1 Stunde persönliche Datenschutzberatung pro Monat"
         ],
-        "term": "Mindestvertragslaufzeit: 6 Monate",
-        "ctaLabel": "Jetzt S-Paket anfragen",
-        "badge": ""
+        "ctaLabel": "Jetzt S-Paket anfragen"
       },
       {
         "id": "M",
         "name": "Datenschutz & externer Datenschutzbeauftragter",
-        "audience": "Für Unternehmen mit 20–49 Mitarbeitenden",
+        "audience": "20–49",
         "price": "279,00 €",
         "priceNote": "netto / Monat",
-        "facts": [
-          "2 Stunden Beratung pro Monat inklusive",
-          "Einmaliges Onboarding: 749,00 € netto"
-        ],
+        "consultation": "2 Stunden",
+        "onboarding": "749,00 €",
+        "term": "12 Monate",
         "paragraphs": [
           "Umfassende Datenschutzbetreuung für mittelständische Unternehmen.",
           "Neben der laufenden Beratung können wir – sofern erforderlich oder gewünscht – die Funktion Ihres externen Datenschutzbeauftragten übernehmen."
@@ -146,20 +139,17 @@
           "Datenschutzinformationen und Schulungsunterlagen für Mitarbeitende",
           "2 Stunden Beratungs- und Betreuungszeit pro Monat inklusive"
         ],
-        "term": "Mindestvertragslaufzeit: 12 Monate",
-        "ctaLabel": "Jetzt M-Paket anfragen",
-        "badge": "Externer Datenschutzbeauftragter möglich"
+        "ctaLabel": "Jetzt M-Paket anfragen"
       },
       {
         "id": "L",
         "name": "Datenschutz Premium",
-        "audience": "Für Unternehmen ab 50 Mitarbeitenden oder mit erhöhtem Datenschutzbedarf",
+        "audience": "Ab 50 oder bei erhöhtem Bedarf",
         "price": "ab 799,00 €",
         "priceNote": "netto / Monat",
-        "facts": [
-          "Individuelles Beratungskontingent",
-          "Einmaliges Onboarding: ab 1.690,00 € netto"
-        ],
+        "consultation": "Individuell",
+        "onboarding": "ab 1.690,00 €",
+        "term": "12 Monate",
         "paragraphs": [
           "Das Premium-Paket richtet sich an größere Unternehmen, Unternehmen mit mehreren Standorten sowie Organisationen mit komplexen oder besonders sensiblen Datenverarbeitungen.",
           "Die Betreuung wird individuell auf Unternehmensgröße, Systeme, Standorte und Datenschutzrisiken abgestimmt."
@@ -182,9 +172,7 @@
           "Priorisierte Bearbeitung dringender Datenschutzanfragen",
           "Individuell vereinbartes Beratungskontingent"
         ],
-        "term": "Mindestvertragslaufzeit: 12 Monate",
-        "ctaLabel": "Jetzt individuelle Betreuung anfragen",
-        "badge": "Externer Datenschutzbeauftragter inklusive"
+        "ctaLabel": "Jetzt individuelle Betreuung anfragen"
       }
     ],
     "featuresTitle": "Enthaltene Leistungen"

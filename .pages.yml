@@ -101,6 +101,35 @@ content:
       label: Beschreibung
       type: text
     required: true
+  - name: partnerShowcase
+    label: Partnerübersicht
+    type: object
+    fields:
+    - name: title
+      label: Überschrift
+      type: string
+      required: true
+    - name: description
+      label: Beschreibung (optional)
+      type: text
+    - name: partners
+      label: Partner
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: Partnername (auch Bildbeschreibung)
+        type: string
+        required: true
+      - name: logo
+        label: Partnerlogo
+        type: image
+        required: true
+      - name: url
+        label: Webseite (https:// oder http://)
+        type: string
+        required: true
+        pattern: '^https?://[^\s]+$'
   - name: blogPreview
     label: Blogvorschau
     type: object
@@ -1099,18 +1128,27 @@ content:
         label: Name
         type: string
       - name: audience
-        label: Zielgruppe
+        label: Mitarbeitende oder besonderer Bedarf
         type: string
+        description: Zum Beispiel „6–19“ oder „Ab 50 oder bei erhöhtem Datenschutzbedarf“.
       - name: price
-        label: Preis
+        label: Monatspreis
         type: string
       - name: priceNote
         label: Preiszusatz
         type: string
-      - name: facts
-        label: Eckdaten
+      - name: consultation
+        label: Enthaltene Beratung pro Monat
         type: string
-        list: true
+        description: Zum Beispiel 30 Minuten, 2 Stunden oder individuell.
+      - name: onboarding
+        label: Einmaliges Onboarding (netto)
+        type: string
+        description: Betrag mit Währung und gegebenenfalls dem Zusatz „ab“.
+      - name: term
+        label: Mindestlaufzeit
+        type: string
+        description: Zum Beispiel 6 Monate.
       - name: paragraphs
         label: Absätze
         type: text
@@ -1119,14 +1157,9 @@ content:
         label: Enthaltene Leistungen
         type: string
         list: true
-      - name: term
-        label: Vertragslaufzeit
-        type: string
+        description: Jeder Eintrag erscheint als eigener Stichpunkt beim jeweiligen Paket. Die Reihenfolge entspricht dieser Liste.
       - name: ctaLabel
         label: Button-Beschriftung
-        type: string
-      - name: badge
-        label: Zusatzlabel
         type: string
       list:
         collapsible:
@@ -2347,6 +2380,111 @@ content:
       collapsible:
         collapsed: true
         summary: '{title}'
+# Titelbilder unter der Unsplash License (https://unsplash.com/license)
+# IT-Outsourcing – Eric Stoynov, https://unsplash.com/photos/two-server-racks-filled-with-electronic-components-and-wires-k27hkqXuveo
+# S/4HANA – Swello, https://unsplash.com/photos/a-laptop-screen-displays-data-analytics-charts-and-statistics-fDisDvdiqrQ
+- name: guide_outsourcing
+  label: 'IT-Ratgeber · IT-Outsourcing'
+  type: file
+  path: data/pages/wissen/it-outsourcing.json
+  fields:
+  - name: seo
+    label: Suchmaschinen (SEO)
+    component: seo
+    required: true
+  - name: hero
+    label: Überschrift, Einleitung und Titelbild
+    component: hero
+    required: true
+  - name: summary
+    label: Das Wichtigste in Kürze
+    component: guide_summary
+    required: true
+  - name: sections
+    label: Abschnitte
+    type: object
+    required: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Überschrift
+      type: string
+      required: true
+    - name: body
+      label: Inhalt
+      component: rich_text
+      required: true
+    - name: ctaLabel
+      label: Beschriftung des Kontaktbuttons (optional)
+      type: string
+    - name: comparison
+      label: Modelltabelle (optional)
+      type: object
+      fields:
+      - name: columns
+        label: Spaltenüberschriften
+        component: guide_model
+      - name: rows
+        label: Modelle
+        component: guide_model
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{model}'
+      - name: after
+        label: Text unter der Tabelle
+        component: rich_text
+  - name: faq
+    label: Häufige Fragen
+    component: guide_faq
+    required: true
+  - name: note
+    label: Abschließender Hinweis
+    type: text
+- name: guide_s4hana
+  label: 'IT-Ratgeber · Vorteile der S/4HANA-Migration'
+  type: file
+  path: data/pages/ratgeber/warum-s4hana-migration-vorteile.json
+  fields:
+  - name: seo
+    label: Suchmaschinen (SEO)
+    component: seo
+    required: true
+  - name: hero
+    label: Überschrift, Einleitung und Titelbild
+    component: hero
+    required: true
+  - name: summary
+    label: Das Wichtigste in Kürze
+    component: guide_summary
+    required: true
+  - name: sections
+    label: Abschnitte
+    type: object
+    required: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: Überschrift
+      type: string
+      required: true
+    - name: body
+      label: Inhalt
+      component: rich_text
+      required: true
+    - name: ctaLabel
+      label: Beschriftung des Kontaktbuttons (optional)
+      type: string
+  - name: faq
+    label: Häufige Fragen
+    component: guide_faq
+    required: true
 - name: blog_page
   label: Blog – Übersichtsseite
   type: file
@@ -2458,6 +2596,43 @@ content:
       rename: true
       switcher: true
 components:
+  guide_summary:
+    type: object
+    fields:
+    - name: title
+      label: Überschrift
+      type: string
+      required: true
+    - name: body
+      label: Zusammenfassung
+      component: rich_text
+      required: true
+  guide_model:
+    type: object
+    fields:
+    - name: model
+      label: Modell
+      type: string
+    - name: provider
+      label: Der Dienstleister übernimmt
+      type: text
+    - name: internal
+      label: Im Haus bleibt
+      type: text
+    - name: suitable
+      label: Passt zu
+      type: text
+  guide_faq:
+    type: object
+    fields:
+    - name: title
+      label: Überschrift
+      type: string
+      required: true
+    - name: items
+      label: Fragen und Antworten
+      component: faq_items
+      required: true
   seo:
     type: object
     fields:

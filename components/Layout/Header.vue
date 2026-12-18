@@ -1,13 +1,13 @@
 <script setup>
 import { ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
 
-const { locale, setLocale } = useI18n();
+const route = useRoute();
 
 const open = ref(false);
 const submenuOpen = ref(null);
-const menuRef = ref(null);
+const menuButton = ref(null);
 
+// Gemeinsame Datenquelle für Desktop- und Mobilnavigation. Trainings bleiben deaktiviert.
 const menuitems = [
   {
     title: "IT-Infrastruktur",
@@ -20,7 +20,6 @@ const menuitems = [
   {
     title: "SAP Basis",
     path: "/services/sap",
-    clickable: true,
     children: [
       {
         title: "SAP Beratung",
@@ -36,20 +35,6 @@ const menuitems = [
       },
     ],
   },
-  // {
-  //   title: "Trainings",
-  //   clickable: false,
-  //   children: [
-  //     {
-  //       title: "Resilienztraining",
-  //       path: "/services/trainings/resilienz",
-  //     },
-  //     {
-  //       title: "CORESZON® Training",
-  //       path: "/services/trainings/coreszon",
-  //     },
-  //   ],
-  // },
   {
     title: "Datenschutz",
     path: "/services/datenschutzberatung",
@@ -61,6 +46,13 @@ const menuitems = [
   {
     title: "Shop",
     path: "https://shop.gim-gruppe.com/",
+  },
+  {
+    title: "IT-Ratgeber",
+    children: [
+      { title: "IT-Outsourcing", path: "/wissen/it-outsourcing" },
+      { title: "Vorteile der S/4HANA-Migration", path: "/ratgeber/warum-s4hana-migration-vorteile" },
+    ],
   },
   {
     title: "Blog",
@@ -76,47 +68,60 @@ const menuitems = [
   },
 ];
 
-watch(open, (val) => {
-  if (menuRef.value) {
-    if (val) {
-      menuRef.value.style.maxHeight = menuRef.value.scrollHeight + "px";
-    } else {
-      menuRef.value.style.maxHeight = "0px";
-    }
+// Beide Menüebenen beim Navigieren schließen.
+function closeMenu() {
+  open.value = false;
+  submenuOpen.value = null;
+}
+
+function toggleMenu() {
+  if (open.value) closeMenu();
+  else open.value = true;
+}
+
+function handleEscape(event) {
+  // Am Desktop nach Escape den Fokus aus dem Untermenü zurück auf den Schalter setzen.
+  if (!open.value && submenuOpen.value !== null) {
+    event.currentTarget.querySelector('nav button[aria-expanded="true"]')?.focus();
   }
-});
+  const wasOpen = open.value;
+  closeMenu();
+  if (wasOpen) menuButton.value?.focus();
+}
+
+// Auch bei Browser-Zurück/Vorwärts und programmatischer Navigation schließen.
+watch(() => route.fullPath, closeMenu);
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 bg-white border-b border-primary shadow-sm">
-    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-8 h-20">
-      <NuxtLink to="/" class="flex items-center space-x-3">
-        <img src="/assets/img/GIM-Logo.jpg" alt="GIM Logo" class="h-14 w-auto" />
-        <span class="text-secondary font-medium text-sm sm:text-base text-center">
-          GIM GmbH <br class="hidden sm:block" />
+  <header class="sticky top-0 z-50 w-full bg-surface border-b border-line" @keydown.esc="handleEscape">
+    <div class="max-w-7xl mx-auto flex min-w-0 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 h-20">
+      <NuxtLink to="/" class="flex min-w-0 items-center gap-3 xl:shrink-0" @click="closeMenu">
+        <img src="/assets/img/GIM-Logo.jpg" alt="GIM Logo" class="h-11 sm:h-12 w-auto shrink-0 rounded-sm" />
+        <span class="text-secondary font-medium text-sm sm:text-base text-left">
+          GIM GmbH
         </span>
       </NuxtLink>
 
-      <nav class="hidden lg:flex items-center space-x-8">
-        <div v-for="(item, index) in menuitems" :key="index" class="relative group">
-          <div v-if="item.children" class="relative">
+      <!-- Desktop: Dropdown bleibt per Tastatur und Klick bedienbar. -->
+      <nav class="hidden xl:flex items-center gap-3" aria-label="Hauptnavigation">
+        <div v-for="(item, index) in menuitems" :key="index" class="relative group shrink-0">
+          <div v-if="item.children" class="relative"
+            @focusout="!$event.currentTarget.contains($event.relatedTarget) && (submenuOpen = null)"
+          >
             <div class="flex items-center gap-1">
-              <a v-if="item.path && item.path.startsWith('http')" :href="item.path" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-gray-900 text-sm">{{ item.title }}</a>
-              <NuxtLink v-else-if="item.clickable && item.path" :to="item.path" class="text-secondary hover:text-gray-900 text-sm">
+              <NuxtLink @click="closeMenu" v-if="item.path" :to="item.path" class="text-secondary hover:text-primary text-sm">
                 {{ item.title }}
               </NuxtLink>
-              <NuxtLink v-else-if="item.path" :to="item.path" class="text-secondary hover:text-gray-900 text-sm">{{ item.title }}</NuxtLink>
-              <span v-else class="text-secondary text-sm cursor-default">
-                {{ item.title }}
-              </span>
 
               <button
                 @click="submenuOpen = submenuOpen === index ? null : index"
                 :aria-expanded="submenuOpen === index"
-                :aria-label="`${item.title} Untermenü öffnen`"
-                class="flex items-center text-secondary hover:text-gray-900 text-sm"
+                :aria-label="`${item.title} Untermenü ${submenuOpen === index ? 'schließen' : 'öffnen'}`"
+                class="flex items-center gap-1 text-secondary hover:text-primary text-sm"
                 type="button"
               >
+                <span v-if="!item.path">{{ item.title }}</span>
                 <svg
                   class="w-4 h-4 transform transition-transform duration-300"
                   :class="{ 'rotate-180': submenuOpen === index }"
@@ -135,13 +140,14 @@ watch(open, (val) => {
             </div>
 
             <ul
-              class="absolute left-0 top-full mt-2 min-w-56 bg-white shadow-md rounded-md overflow-hidden transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"
-              :class="{ 'scale-y-100': submenuOpen === index }"
+              class="absolute left-0 top-full min-w-60 rounded-md border border-line bg-surface shadow-sm invisible opacity-0 transition-[opacity,visibility] duration-200"
+              :inert="submenuOpen !== index"
+              :class="{ '!visible !opacity-100 !transition-opacity': submenuOpen === index }"
             >
-              <li v-for="child in item.children" :key="child.path" class="border-b last:border-0">
-                <NuxtLink
+              <li v-for="child in item.children" :key="child.path" class="border-b border-line last:border-0">
+                <NuxtLink @click="closeMenu"
                   :to="child.path"
-                  class="block px-4 py-2 text-sm text-secondary hover:bg-gray-100 hover:text-gray-900"
+                  class="block px-4 py-2 text-sm text-secondary hover:bg-surface-hover hover:text-foreground"
                 >
                   {{ child.title }}
                 </NuxtLink>
@@ -149,49 +155,61 @@ watch(open, (val) => {
             </ul>
           </div>
 
-          <NuxtLink v-else :to="item.path" class="text-secondary hover:text-gray-900 text-sm">
+          <NuxtLink @click="closeMenu" v-else :to="item.path" class="text-secondary hover:text-primary text-sm" exact-active-class="!text-primary font-semibold">
             {{ item.title }}
           </NuxtLink>
         </div>
       </nav>
 
-      <button @click="open = !open" class="lg:hidden text-secondary focus:outline-none">
-        <svg v-if="!open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg v-else class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <div class="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+        <UiThemeToggle />
+        <button
+          ref="menuButton"
+          type="button"
+          @click="toggleMenu"
+          :aria-expanded="open"
+          aria-controls="mobile-navigation"
+          :aria-label="open ? 'Menü schließen' : 'Menü öffnen'"
+          class="flex h-11 w-11 shrink-0 items-center justify-center text-secondary xl:hidden"
+        >
+          <svg v-if="!open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg v-else class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
+    <!-- Mobil: normale Navigation, keine zweite Datenquelle. -->
     <nav
-      ref="menuRef"
-      class="lg:hidden overflow-hidden transition-[max-height] duration-500 ease-in-out"
-      style="max-height: 0px"
+      v-show="open"
+      id="mobile-navigation"
+      aria-label="Mobile Hauptnavigation"
+      class="mobile-navigation xl:hidden overflow-y-auto"
     >
-      <ul class="flex flex-col bg-white border-t border-gray-200">
+      <ul class="flex flex-col bg-surface border-t border-line">
         <li v-for="(item, index) in menuitems" :key="index">
           <div v-if="item.children" class="flex flex-col">
             <div class="flex items-center justify-between gap-2 px-4 py-3">
-              <NuxtLink
-                v-if="item.clickable && item.path"
+              <NuxtLink @click="closeMenu"
+                v-if="item.path"
                 :to="item.path"
-                class="text-sm text-secondary hover:text-gray-900"
+                class="text-sm text-secondary hover:text-foreground"
               >
                 {{ item.title }}
               </NuxtLink>
-              <span v-else class="text-sm text-secondary">
-                {{ item.title }}
-              </span>
 
               <button
                 @click="submenuOpen = submenuOpen === index ? null : index"
-                class="flex items-center justify-center text-secondary hover:text-gray-900"
+                :class="item.path ? 'w-10 justify-center' : 'w-full justify-between text-sm'"
+                class="flex h-10 shrink-0 items-center text-secondary hover:text-foreground"
                 :aria-expanded="submenuOpen === index"
-                :aria-label="`${item.title} Untermenü öffnen`"
+                :aria-label="`${item.title} Untermenü ${submenuOpen === index ? 'schließen' : 'öffnen'}`"
                 type="button"
               >
+                <span v-if="!item.path">{{ item.title }}</span>
                 <svg
                   class="w-4 h-4 transform transition-transform duration-300"
                   :class="{ 'rotate-180': submenuOpen === index }"
@@ -208,16 +226,16 @@ watch(open, (val) => {
                 </svg>
               </button>
             </div>
-            <ul v-show="submenuOpen === index" class="pl-6 bg-gray-50 overflow-hidden transition-all duration-300">
-              <li v-for="child in item.children" :key="child.path" class="border-b last:border-0">
-                <NuxtLink :to="child.path" class="block px-4 py-2 text-sm text-secondary hover:bg-gray-100">
+            <ul v-show="submenuOpen === index" class="pl-6 bg-surface-muted overflow-hidden">
+              <li v-for="child in item.children" :key="child.path" class="border-b border-line last:border-0">
+                <NuxtLink @click="closeMenu" :to="child.path" class="block px-4 py-2 text-sm text-secondary hover:bg-surface-hover" exact-active-class="bg-surface-hover font-semibold">
                   {{ child.title }}
                 </NuxtLink>
               </li>
             </ul>
           </div>
 
-          <NuxtLink v-else :to="item.path" class="block px-4 py-3 text-sm text-secondary hover:bg-gray-100">
+          <NuxtLink @click="closeMenu" v-else :to="item.path" class="block px-4 py-3 text-sm text-secondary hover:bg-surface-hover" exact-active-class="bg-surface-hover font-semibold">
             {{ item.title }}
           </NuxtLink>
         </li>
@@ -225,3 +243,10 @@ watch(open, (val) => {
     </nav>
   </header>
 </template>
+
+<style scoped>
+.mobile-navigation {
+  max-height: calc(100vh - 5rem);
+  max-height: calc(100dvh - 5rem);
+}
+</style>

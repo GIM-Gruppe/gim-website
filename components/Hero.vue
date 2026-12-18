@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Optionale Hero-Komponente für ältere bzw. weitere Seiten.
 const props = defineProps<{
   title: string;
   subtitle: string;
@@ -13,10 +14,10 @@ const props = defineProps<{
   <LayoutContainer as="section">
     <div class="grid md:grid-cols-2 place-items-center">
       <!-- Image block -->
-      <div class="p-24 md:order-1 hidden md:block">
+      <div class="p-6 md:order-1 hidden md:block">
         <NuxtLink to="/contact">
           <img
-            class="rounded-full transition-transform transform hover:scale-125 cursor-pointer"
+            class="rounded-lg transition-transform motion-safe:hover:scale-[1.025] cursor-pointer"
             :src="props.img"
             :alt="props.imgalt"
             loading="eager"

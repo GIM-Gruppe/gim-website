@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="100" viewBox="0 0 240 100" role="img" aria-label="Beispielpartner 04">
+  <g transform="translate(0 14)"><path d="M35 14 56 26v21L35 59 14 47V26Z" fill="none" stroke="#596273" stroke-width="4"/><path d="m14 26 21 12 21-12M35 38v21" fill="none" stroke="#596273" stroke-width="3"/></g>
+  <g font-family="Arial, sans-serif" fill="#596273">
+    <text x="72" y="46" font-size="17" font-weight="700">BEISPIELPARTNER</text>
+    <text x="72" y="64" font-size="12" letter-spacing="1.4">DEMO 04</text>
+  </g>
+</svg>

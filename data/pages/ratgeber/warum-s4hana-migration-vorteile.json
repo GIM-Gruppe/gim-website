@@ -1,0 +1,95 @@
+{
+  "seo": {
+    "title": "Warum S/4HANA-Migration? Die wichtigsten Vorteile im Überblick",
+    "description": "Schnellere Auswertungen, ein Datenmodell statt vieler Nebensysteme, Planungssicherheit bis 2040: die Vorteile der S/4HANA-Migration verständlich erklärt."
+  },
+  "hero": {
+    "title": "Warum S/4HANA-Migration? Die wichtigsten Vorteile verständlich erklärt",
+    "paragraphs": [
+      "Für viele mittelständische Unternehmen mit SAP ECC (der klassischen SAP-Business-Suite) ist die Migration auf S/4HANA längst keine Kür mehr. Die Standardwartung für SAP ECC endet 2027, danach greift nur noch eine kostenpflichtige erweiterte Wartung.",
+      "Wer diese Frist als reinen Zwang liest, übersieht die zweite Seite. Der Umstieg bringt echte Vorteile der S/4HANA-Migration, die über den reinen Support-Erhalt weit hinausgehen. Dieser Ratgeber erklärt verständlich, worin diese Vorteile bestehen und wie Sie einschätzen, ob und wann sich der Umstieg für Ihr Unternehmen besonders lohnt."
+    ],
+    "ctaLabel": "Jetzt kostenloses Erstgespräch vereinbaren",
+    "image": "/assets/img/ratgeber/s4hana-auswertung.webp",
+    "imageAlt": "Laptop mit einem Dashboard für Kennzahlen und grafische Auswertungen"
+  },
+  "summary": {
+    "title": "Das Wichtigste zu den Vorteilen der S/4HANA-Migration in Kürze",
+    "body": "<ul><li>Die Standardwartung für SAP ECC endet 2027, für S/4HANA hat SAP dagegen eine Wartungszusage bis 2040 gegeben.</li><li>Ein Readiness Check prüft Ihr System auf Kompatibilität.</li><li>Der Migrationsprozess ähnelt einem Release-Upgrade.</li><li>SAP Fiori verbessert die Bedienbarkeit und ermöglicht mobilen Zugriff auf zentrale Prozesse.</li></ul>"
+  },
+  "sections": [
+    {
+      "title": "Was die S/4HANA-Migration technisch von einem reinen Software-Update unterscheidet",
+      "body": "<p>Anders als ein gewöhnliches Release-Update ersetzt die S/4HANA-Migration die technische Grundlage des SAP-Systems. Datenbank, Datenmodell und Teile der Anwendungsarchitektur wechseln dabei gleichzeitig. Ein Release-Update spielt neue Funktionen in eine bestehende Struktur ein, die Migration verändert die Struktur selbst.</p><p>Dieser Unterschied erklärt, warum eine S/4HANA-Migration mehr Planung braucht als ein normales Update. Schnittstellen zu Drittsystemen, Eigenentwicklungen und Berechtigungskonzepte in Ihrer Systemlandschaft müssen auf die neue Basis abgestimmt werden.</p><p>Genau in dieser Sorgfalt liegt aber auch eine Chance. Nutzen Sie die Migration als Gelegenheit zur Aufräumung, gewinnen Sie eine schlankere, besser wartbare Systemlandschaft.</p>"
+    },
+    {
+      "title": "Schnellere Auswertungen durch die In-Memory-Datenbank HANA",
+      "body": "<p>Berichte und Analysen stehen mit HANA in Echtzeit zur Verfügung, weil die Datenbank Lese- und Schreibvorgänge im Arbeitsspeicher statt auf klassischen Festplattenstrukturen verarbeitet. Nächtliche Stapelläufe für Auswertungen entfallen dadurch in vielen Anwendungsfällen.</p><p>Für Ihre Praxis bedeutet das mehr Aktualität. Sie rufen Monatsabschlüsse, Bestandsübersichten oder Produktionskennzahlen unterjährig ab, ohne auf vorbereitete Reports zu warten. Ihre Fachabteilungen bekommen damit eine Datengrundlage, die näher am tatsächlichen Geschäftsgeschehen liegt als in einer klassischen SAP-ECC-Landschaft.</p>"
+    },
+    {
+      "title": "Ein einheitliches Datenmodell statt vieler Nebensysteme und Schnittstellen",
+      "body": "<p>S/4HANA führt Finanz-, Logistik- und Vertriebsdaten in einem gemeinsamen Datenmodell zusammen, das frühere Aggregations- und Indextabellen überflüssig macht. In gewachsenen ECC-Systemen entstehen solche Nebentabellen über Jahre, oft als Reaktion auf Performance-Probleme.</p><p>Weniger Redundanz bedeutet weniger Abstimmungsaufwand zwischen Ihren Abteilungen, die bislang mit leicht unterschiedlichen Datenständen arbeiteten. Wo Ihre Zahlen aus einer einzigen Quelle stammen, sinkt zugleich das Risiko widersprüchlicher Reports zwischen Controlling, Vertrieb und Produktion.</p>",
+      "ctaLabel": "Jetzt unverbindliches Erstgespräch zur eigenen S/4HANA-Migration vereinbaren."
+    },
+    {
+      "title": "Modernere Bedienung und mobiler Zugriff durch SAP Fiori",
+      "body": "<p>Mit der neuen Oberfläche SAP Fiori löst S/4HANA die klassischen, transaktionslastigen SAP-Bildschirme durch rollenbasierte, aufgabenorientierte Apps ab. Anwenderinnen und Anwender sehen dadurch vor allem die Funktionen, die für ihre jeweilige Rolle relevant sind, statt sich durch tief verschachtelte Menüs zu arbeiten.</p><p>Ein weiterer Effekt kommt dazu. Viele Fiori-Apps funktionieren auch auf Tablets und Smartphones. Freigaben, Bestellungen oder einfache Auswertungen erledigen Sie damit auch außerhalb des Schreibtischs, was besonders relevant ist, wenn Ihre Führungskräfte häufig zwischen Standorten wechseln.</p>"
+    },
+    {
+      "title": "Planungssicherheit durch die SAP-Wartungszusage bis 2040",
+      "body": "<p>Unternehmen, die bereits auf S/4HANA arbeiten, profitieren von einer Wartungszusage, die SAP nach Angaben der Deutschsprachigen SAP-Anwendergruppe (DSAG) bis zum Jahr 2040 gegeben hat. Das schafft einen deutlich längeren Planungshorizont als bei einem System, dessen Standardwartung 2027 endet.</p><p>Diese Planungssicherheit wirkt sich auch auf Innovationen aus. Neue SAP-Funktionen, etwa im Bereich Cloud-Betrieb oder KI-gestützte Assistenzsysteme, entwickelt SAP vorrangig für S/4HANA. Bleiben Sie dauerhaft auf ECC, können Sie die Wartung zwar seit einer EU-Kartellentscheidung vom Juli 2026 flexibler organisieren, bleiben von diesen Weiterentwicklungen aber weitgehend ausgeschlossen.</p>",
+      "ctaLabel": "Jetzt unverbindliches Erstgespräch zur eigenen S/4HANA-Migration vereinbaren."
+    },
+    {
+      "title": "Was eine S/4HANA-Migration realistisch kostet und welche Risiken dazugehören",
+      "body": "<p>Drei Faktoren treiben den Aufwand einer S/4HANA-Migration in der Praxis am stärksten. Dazu zählen die Anzahl der Schnittstellen zu Drittsystemen, der Umfang eigenentwickelter Erweiterungen und die Qualität der vorhandenen Datenbasis. Je mehr davon unklar dokumentiert ist, desto größer der Analyseaufwand vor der eigentlichen Umsetzung.</p><p>Pauschale Kostenangaben sind bei einer S/4HANA-Migration wenig aussagekräftig. Anzahl der Schnittstellen, Umfang der Eigenentwicklungen und Datenqualität wirken sich direkt auf Umfang und Dauer des Projekts aus.</p><p>Eine belastbare Einschätzung für Ihr Unternehmen ist deshalb erst nach einer technischen Bestandsaufnahme möglich, nicht vorab pauschal. Schon die technische Bestandsaufnahme nimmt Änderungen am System vor, denn die Nutzung der SAP Readiness Checks erfordert das Einspielen einiger SAP-Hinweise. Auch das Alter des Systems spielt eine wichtige Rolle, weil manche Funktionen und Prüfungen nur per Support Package eingespielt werden. Welche Prüfungen genau dazugehören, hängt auch vom Systemtyp und von der Nutzung ab.</p><p>Typische Risiken entstehen seltener durch die eigentliche Technik als durch unterschätzte Abhängigkeiten. Dazu zählen unvollständig dokumentierte Schnittstellen, knappe interne Ressourcen neben dem Tagesgeschäft oder spät beginnende Tests.</p><p>Benennen Sie diese Punkte früh, senken Sie das Risiko spürbar, ohne dass sich Ihr Zeitplan dadurch automatisch verlängert.</p>"
+    },
+    {
+      "title": "Brownfield, Greenfield oder Selective Data Transition: die drei Wege im Überblick",
+      "body": "<p>Für die technische Umsetzung stehen grundsätzlich drei Migrationsansätze zur Wahl, die sich in Aufwand und Ergebnis deutlich unterscheiden. Beim Brownfield-Ansatz wird das bestehende SAP-System technisch konvertiert, bestehende Prozesse und Anpassungen bleiben weitgehend erhalten, was den Umstieg meist beschleunigt.</p><p>Der Greenfield-Ansatz baut das System dagegen neu auf, nah am SAP-Standard und ohne historisch gewachsene Altlasten. Dafür verlangt er einen höheren Planungs- und Zeitaufwand.</p><p>Die Selective Data Transition liegt dazwischen. Sie übernimmt gezielt ausgewählte Daten und Konfigurationen und eignet sich besonders, wenn mehrere bestehende Systeme zusammengeführt werden sollen.</p>"
+    },
+    {
+      "title": "Für welche Unternehmen sich eine frühzeitige Planung besonders lohnt",
+      "body": "<p>Besonders relevant ist eine frühzeitige Auseinandersetzung mit dem Thema, wenn Ihre SAP-Landschaft über viele Jahre gewachsen ist und entsprechend viele Anpassungen, Schnittstellen und interne Sonderlösungen mitbringt. Je komplexer Ihre Ausgangslage, desto mehr Zeit braucht die technische Bestandsaufnahme, die jeder Migration vorausgehen sollte.</p><p>Das gilt ebenso, wenn Sie mit einer kleinen internen IT-Abteilung arbeiten und eine Migration nicht zusätzlich zum laufenden Betrieb stemmen können. Externe technische Begleitung entlastet Ihr internes Team hier gezielt, ohne dass Sie die Verantwortung für das Projekt vollständig aus dem Haus abgeben.</p>",
+      "ctaLabel": "Jetzt unverbindliches Erstgespräch zur eigenen S/4HANA-Migration vereinbaren."
+    },
+    {
+      "title": "Wie eine strukturierte Migration in der Praxis abläuft",
+      "body": "<p>Wie viel Vorbereitung im Einzelfall nötig ist, hängt stark davon ab, wie viele Sonderlösungen sich über die Jahre in Ihrem System angesammelt haben. Ein junges, wenig angepasstes System lässt sich spürbar zügiger migrieren als eine historisch gewachsene Landschaft mit zahlreichen Schnittstellen.</p><p>Am Anfang jeder S/4HANA-Migration steht die Analyse der bestehenden SAP-Systemlandschaft. Dabei werden Schnittstellen, Eigenentwicklungen und Abhängigkeiten erfasst, bevor über einen Migrationspfad entschieden wird. Darauf folgen die Bewertung von Risiken und Ressourcen sowie die Auswahl zwischen Brownfield, Greenfield und Selective Data Transition.</p><p>Die eigentliche technische Umsetzung schließt Tests, Go-Live und eine anschließende Hypercare-Phase ein, in der das System engmaschig beobachtet und stabilisiert wird. Wie ein solches Vorgehen konkret für Unternehmen in Hamburg und Umgebung aussieht, beschreibt die <a href=\"/services/sap/s4hana-migration\">S/4HANA-Migration in Hamburg technisch umsetzen</a> im Detail, inklusive der einzelnen Projektschritte.</p><p>Unternehmen, die zunächst grundsätzliche Fragen zur <a href=\"/services/sap/sap-beratung\">SAP-Beratung für Mittelständler</a> oder zum laufenden Betrieb ihrer Systeme klären möchten, finden dazu ergänzende Informationen bei der <a href=\"/services/sap/sap-basisdienstleister\">SAP-Basisdienstleistungen</a> sowie im Bereich <a href=\"/services/it-infrastrukturmanagement\">IT-Infrastruktur-Services</a>.</p>",
+      "ctaLabel": "Jetzt unverbindliches Erstgespräch zur eigenen S/4HANA-Migration vereinbaren."
+    }
+  ],
+  "faq": {
+    "title": "FAQ zu den Vorteilen der S/4HANA-Migration",
+    "items": [
+      {
+        "question": "Was ist der größte Vorteil von S/4HANA gegenüber SAP ECC?",
+        "answer": "<p>Der deutlichste Unterschied liegt in der Geschwindigkeit. Die In-Memory-Datenbank HANA ermöglicht Auswertungen in Echtzeit, während ECC-Systeme für viele Reports auf nächtliche Stapelläufe angewiesen sind. Dazu kommen ein einheitliches Datenmodell und die modernere Fiori-Oberfläche.</p>"
+      },
+      {
+        "question": "Bis wann muss die Migration abgeschlossen sein?",
+        "answer": "<p>Die Standardwartung für SAP ECC endet 2027. Danach ist zwar eine kostenpflichtige erweiterte Wartung möglich, eine frühzeitige Planung der Migration verschafft aber deutlich mehr Spielraum bei Budget, Ressourcen und Terminwahl als ein Projekt unter Zeitdruck.</p>"
+      },
+      {
+        "question": "Was kostet eine S/4HANA-Migration realistisch?",
+        "answer": "<p>Das lässt sich pauschal nicht beantworten. Anzahl der Schnittstellen, Umfang der Eigenentwicklungen und der gewählte Migrationsansatz beeinflussen den Aufwand erheblich. Eine belastbare Zahl liefert erst eine technische Bestandsaufnahme der eigenen Systemlandschaft.</p>"
+      },
+      {
+        "question": "Lohnt sich die Migration auch für kleinere Mittelständler?",
+        "answer": "<p>Ja, gerade weil kleinere IT-Abteilungen von den Effizienzgewinnen durch ein einheitliches Datenmodell und automatisierte Auswertungen überdurchschnittlich profitieren. Mit externer technischer Begleitung lässt sich das Projekt zudem realisieren, ohne das interne Team dauerhaft zu überlasten.</p>"
+      },
+      {
+        "question": "Was unterscheidet Brownfield von Greenfield?",
+        "answer": "<p>Brownfield konvertiert das bestehende System technisch und übernimmt Prozesse weitgehend unverändert, Greenfield baut das System neu und nah am SAP-Standard auf. Die Selective Data Transition liegt dazwischen und eignet sich vor allem für die Zusammenführung mehrerer Systeme.</p>"
+      },
+      {
+        "question": "Wie lange dauert eine typische S/4HANA-Migration?",
+        "answer": "<p>Das hängt stark von der Komplexität der bestehenden Landschaft ab. Kleinere, wenig angepasste Systeme lassen sich schneller migrieren als gewachsene Landschaften mit vielen Schnittstellen und Eigenentwicklungen. Eine seriöse Zeitschätzung setzt eine vorherige technische Analyse voraus.</p>"
+      },
+      {
+        "question": "Ist ein Umstieg auf die Cloud-Version zwingend?",
+        "answer": "<p>Nein. S/4HANA steht als Cloud-Lösung, On-Premise-Variante und als hybrides Modell zur Verfügung. Welche Variante passt, hängt von Anforderungen an Individualisierung, Betriebsaufwand und der geplanten Systemarchitektur ab, nicht von einer pauschalen Vorgabe.</p>"
+      }
+    ]
+  }
+}

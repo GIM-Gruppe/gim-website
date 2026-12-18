@@ -1,10 +1,7 @@
 <script setup lang="ts">
+// Startseiten-Inhalte kommen aus der JSON-Datei von Pages CMS.
 import { useSeoMeta } from '~/composables/seo'
 import data from '~/content/home/content.json'
-
-definePageMeta({
-  documentDriven: { page: false, surround: false }
-})
 
 useSeoMeta(data.seo.title, data.seo.description)
 
@@ -41,8 +38,9 @@ useHead({
   <div>
     <Carousel :slides="(data?.carousel ?? [])" />
     <LayoutContainer>
+      <!-- Jede Inhaltsgruppe nutzt genau einen gemeinsamen Seitencontainer. -->
       <TextWithCta
-        class="py-20"
+        class="section-space" v-reveal
         :title="data?.textwithcta?.title"
         :description="data.textwithcta.text"
         :appointment-label="data.textwithcta.appointmentLabel"
@@ -50,13 +48,13 @@ useHead({
       />
 
       <Features
-        class="pb-20"
+        class="section-space border-t border-line" v-reveal
         :title="data?.serviceoverview?.title"
         :services="data?.serviceoverview?.services"
       />
 
       <ImageWithText
-        class="pb-20"
+        class="section-space border-t border-line" v-reveal
         :imgsrc="data?.textimageleft?.image"
         :imgalt="data?.textimageleft?.imagealt"
         :title="data?.textimageleft?.title"
@@ -73,9 +71,10 @@ useHead({
         </template>
       </ImageWithText>
 
-      <BlogPreview :copy="data.blogPreview" />
+      <!-- <PartnerShowcase :copy="data.partnerShowcase" class="border-t border-line" /> -->
 
-      <!-- weitere CTAs ggf. später -->
+      <BlogPreview :copy="data.blogPreview" class="section-space border-t border-line" />
+
     </LayoutContainer>
   </div>
 </template>

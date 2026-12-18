@@ -1,12 +1,25 @@
 import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
+  // Globales Design und automatisch geladene Dateien aus plugins/.
   css: ['~/assets/css/main.css'],
-  plugins: ['~/plugins/sanitizeImagePath.js'],
 
   app: {
     head: {
+      htmlAttrs: { lang: 'de' },
       script: [
+        {
+          // Manuelle Auswahl oder Systempraeferenz vor dem ersten Rendern anwenden.
+          key: 'gim-color-theme',
+          tagPriority: 'critical',
+          innerHTML: `(() => {
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('gim-color-theme'); } catch {}
+            const systemDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+            document.documentElement.classList.toggle('dark', savedTheme === 'dark' || (savedTheme !== 'light' && systemDark));
+          })();`,
+          type: 'text/javascript'
+        },
         {
           children: `
             _linkedin_partner_id = "7175042";
@@ -27,12 +40,6 @@ export default defineNuxtConfig({
           'data-do-not-track': 'true'
         }
       ],
-      noscript: [
-        {
-          children:
-            '<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=7175042&fmt=gif" />'
-        }
-      ],
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }]
     }
   },
@@ -44,16 +51,17 @@ export default defineNuxtConfig({
     }
   },
 
-  // Modules
+  // Die Module liefern Markdown, Sprache, Icons, Bilder und Sitemap.
   modules: ['@nuxt/content', '@nuxtjs/i18n', '@nuxt/icon', '@nuxt/image', '@nuxtjs/sitemap'],
 
-  // Nuxt Icon (@nuxt/icon)
+  // Lokal gebündelte Iconify-Sammlungen.
   icon: {
     serverBundle: {
       collections: ['ph', 'heroicons']
     }
   },
 
+  // Deutsche Website ohne Sprachpräfix.
   i18n: {
     detectBrowserLanguage: {
       useCookie: true,
@@ -65,6 +73,7 @@ export default defineNuxtConfig({
     defaultLocale: 'de'
   },
 
+  // Alte Service-URLs bleiben für bestehende Links und Suchmaschinen erhalten.
   routeRules: {
     '/': { prerender: true },
     '/services/it-infrastructure': {
@@ -88,14 +97,11 @@ export default defineNuxtConfig({
     description: 'Willkommen bei der GIM!'
   },
 
-    sitemap: {
+  sitemap: {
     siteUrl: 'https://gim-gruppe.com',
   },
 
-  content: {
-    documentDriven: true
-  },
-
+  // GitHub Pages: statische Ausgabe und die Dateien aus public/ nach docs/.
   nitro: {
     output: {
       dir: 'docs',

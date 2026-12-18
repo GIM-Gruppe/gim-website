@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Montserrat';
-  src: url('/fonts/montserrat/Montserrat-Regular.woff2') format('woff2');
+  src: url('/fonts/montserrat/montserrat-v31-latin-regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('/fonts/montserrat/Montserrat-SemiBold.woff2') format('woff2');
+  src: url('/fonts/montserrat/montserrat-v31-latin-600.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('/fonts/montserrat/Montserrat-Bold.woff2') format('woff2');
+  src: url('/fonts/montserrat/montserrat-v31-latin-700.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: 'Roboto';
-  src: url('/fonts/roboto/Roboto-Light.woff2') format('woff2');
+  src: url('/fonts/roboto/roboto-v51-latin-300.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: 'Roboto';
-  src: url('/fonts/roboto/Roboto-Regular.woff2') format('woff2');
+  src: url('/fonts/roboto/roboto-v51-latin-regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -40,7 +40,7 @@
 
 @font-face {
   font-family: 'Roboto';
-  src: url('/fonts/roboto/Roboto-Bold.woff2') format('woff2');
+  src: url('/fonts/roboto/roboto-v51-latin-700.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -50,67 +50,129 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Zentrale Farbpalette: Tailwind referenziert die RGB-Werte in tailwind.config.ts. */
 @layer base {
-  /* Root-Schriftgröße: barrierefreundlich */
-  html {
-    font-size: 16px;
+  :root {
+    color-scheme: light;
+    --color-primary: rgb(var(--theme-primary));
+    --color-secondary: rgb(var(--theme-secondary));
+    --theme-primary: 56 119 27;
+    --theme-secondary: 65 72 66;
+    --theme-accent: 56 119 27;
+    --theme-brand: 99 169 48;
+    --theme-surface: 255 255 255;
+    --theme-surface-muted: 246 248 245;
+    --theme-surface-hover: 237 242 235;
+    --theme-line: 218 225 217;
+    --theme-outline: 0 0 0;
+    --theme-foreground: 27 38 29;
+    --theme-muted: 87 101 89;
+    --theme-subtle: 122 135 124;
+    --theme-text-soft: 75 85 79;
+    --theme-text-medium: 55 65 60;
+    --theme-text-strong: 31 41 35;
+    --theme-link-blue: 37 99 235;
+    --theme-footer: 246 248 245;
   }
 
-  @screen sm {
-    html {
-      font-size: 18px;
-    }
+  html.dark {
+    color-scheme: dark;
+    --theme-primary: 145 210 99;
+    --theme-secondary: 217 222 215;
+    --theme-accent: 145 210 99;
+    --theme-brand: 51 105 36;
+    --theme-surface: 23 27 25;
+    --theme-surface-muted: 31 37 33;
+    --theme-surface-hover: 43 50 45;
+    --theme-line: 60 69 62;
+    --theme-outline: 255 255 255;
+    --theme-foreground: 245 247 244;
+    --theme-muted: 165 175 168;
+    --theme-subtle: 126 139 130;
+    --theme-text-soft: 187 197 190;
+    --theme-text-medium: 215 223 217;
+    --theme-text-strong: 232 237 232;
+    --theme-link-blue: 147 197 253;
+    --theme-footer: 31 37 33;
   }
 
-  /* Überschriften: Montserrat + barrierefreundliches primary-Grün */
-  h1 {
-    font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-weight: 700;
-    font-size: 2.25rem; /* ~36px @ 16px root */
-    line-height: 1.2;
-    color: #63A930; /* abgestimmt auf Tailwind primary */
-  }
-
-  h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-weight: 600;
-    color: #63A930;
-  }
-
-  /* leicht abgestufte Sizes statt alles 1.5rem */
-  h2 { font-size: 1.75rem; } /* ~28px */
-  h3 { font-size: 1.5rem; }  /* ~24px */
-  h4 { font-size: 1.25rem; } /* ~20px */
-  h5 { font-size: 1.125rem; }/* ~18px */
-  h6 { font-size: 1rem; }    /* ~16px */
-}
-
-/* Body-Defaults kommen aus Tailwind-Plugin (font-body, text-secondary).
-   Falls du trotzdem explizit sein willst, dann so: */
-body {
-  font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #676662;
-  font-size: 1rem;
-}
-
-/* Fließtext: mobil linksbündig, ab 640 px Blocksatz mit Silbentrennung.
-   Explizite Tailwind-Klassen wie text-center oder text-left bleiben wirksam. */
-@layer base {
-  p {
-    margin-bottom: 1rem;
-    text-align: left;
+  /* Einmalige Basisdefinitionen. Normale Schriftgröße bleibt browserabhängig. */
+  html { scroll-padding-top: 6rem; }
+  body { @apply bg-surface font-body text-secondary antialiased; overflow-wrap: anywhere; }
+  /* Markdown und CMS-Seiten verwenden dieselben Größen wie die Vue-Überschriften.
+     Kartentitel können je nach Seite ein h2, h3 oder ein Listenbegriff sein. */
+  h1, h2, h3, h4, h5, h6, .card-title, .article-copy :is(h1, h2, h3, h4, h5, h6) {
+    @apply font-heading font-semibold text-foreground;
+    overflow-wrap: anywhere;
     hyphens: auto;
-    overflow-wrap: break-word;
+    line-height: 1.24;
   }
+  h1, .article-copy h1 { font-size: clamp(1.85rem, 3.3vw, 2.875rem); letter-spacing: -.025em; }
+  h2, .article-copy h2 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); letter-spacing: -.02em; }
+  h3, .article-copy h3, .card-title { font-size: 1.25rem; letter-spacing: normal; }
+  h4, .article-copy h4 { font-size: 1.125rem; }
+  h5, h6, .article-copy :is(h5, h6) { font-size: 1rem; }
+  h1, h2, h3, .card-title { text-wrap: balance; }
 
-  @screen sm {
-    p {
-      text-align: justify;
-    }
+  /* Auf kleinen Handys bleiben die Größen abgestuft und lange Wörter lesbar. */
+  @media (max-width: 24rem) {
+    h1, .article-copy h1 { font-size: clamp(1.625rem, 8vw, 1.85rem); }
+    h2, .article-copy h2 { font-size: clamp(1.375rem, 6.5vw, 1.5rem); }
+    h3, .article-copy h3, .card-title { font-size: clamp(1.125rem, 5.4vw, 1.25rem); }
+  }
+  p { @apply leading-relaxed; overflow-wrap: anywhere; }
+  :where(.grid, .flex) > * { min-width: 0; }
+  :where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 2px solid rgb(var(--theme-primary));
+    outline-offset: 3px;
   }
 }
 
-/* Optional: sparsam verwendeter Text-Schatten für spezielle Überschriften */
-.text-shadow {
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+@layer components {
+  /* Ein einheitlicher Innenabstand für alle redaktionellen Abschnitte. */
+  .section-space { @apply py-12 md:py-16 lg:py-20; }
+  .section-eyebrow { @apply mb-2 text-sm font-semibold text-primary; letter-spacing: .07em; }
+  .editorial-copy { @apply leading-relaxed text-secondary; }
+  .editorial-copy > * + * { margin-top: 1rem; }
+  .editorial-copy strong { font-weight: 700; }
+  .editorial-copy p { margin-bottom: 0; }
+
+  /* Die Textspalte beginnt an der gleichen Kante wie der Seitentitel.
+     Bei langen Artikeln bleiben die Zeilen auch auf großen Monitoren lesbar. */
+  .article-copy { @apply max-w-4xl text-base leading-relaxed text-secondary; }
+  .article-copy :is(h2, h3, h4) { margin-bottom: 0; }
+  .article-copy h2 { @apply mt-12; }
+  .article-copy :is(h3, h4) { @apply mt-6; }
+  .article-copy :is(p, ul, ol, address) { @apply mt-4 mb-0; line-height: inherit; }
+  .article-copy > :first-child { margin-top: 0; }
+  .article-copy :is(ul, ol) { @apply space-y-2 pl-6; }
+  .article-copy ul { list-style-type: disc; }
+  .article-copy ol { list-style-type: decimal; }
+  .article-copy address { font-style: normal; }
+  /* Ältere CMS-Texte enthalten als Zwischenüberschrift formatierte Absätze. */
+  .article-copy p.text-lg { @apply font-heading text-foreground; line-height: 1.24; }
+  .article-copy a { @apply underline hover:no-underline; }
+  .article-copy :is(h2, h3, h4) a { color: inherit; text-decoration: none; font-weight: inherit; }
+  .article-copy :is(pre, table) { @apply max-w-full overflow-x-auto; }
+  .article-copy table { display: block; }
 }
+
+/* Nur der Observer setzt diese Klassen. Ohne JavaScript, beim Drucken und
+   mit Tastaturfokus bleibt der Inhalt sofort sichtbar. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-pending:not(:focus-within) { opacity: 0; }
+  .reveal-active:not(:focus-within) { transition: opacity 600ms ease-out; }
+}
+
+/* Bestehende und neue dekorative Bewegungen für reduzierte Bewegung abschalten. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Native Dialoge sperren den Hintergrund, ohne mehrere JS-Scroll-Locks zu verwalten. */
+html:has(dialog[open]) { overflow: hidden; }

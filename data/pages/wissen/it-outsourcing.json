@@ -1,0 +1,126 @@
+{
+  "seo": {
+    "title": "IT-Outsourcing: Modelle, Kosten und Pflichten",
+    "description": "IT-Outsourcing erklärt: Modelle, Kostenposten, NIS2-Pflichten, Vertrag. So prüfen Sie, ob sich das Auslagern für Sie lohnt."
+  },
+  "hero": {
+    "title": "Was ist IT-Outsourcing und wie profitieren Unternehmen davon?",
+    "paragraphs": [
+      "Eine offene IT-Stelle bleibt in Deutschland im Schnitt 7,7 Monate unbesetzt. So lange dauert es nach der <a href=\"https://www.bitkom.org/Presse/Presseinformation/Deutschland-fehlen-IT-Fachkraefte\">Bitkom-Erhebung von 2025</a>, bis die Stelle wieder besetzt ist. Solange bleiben Server ungepatcht und Backups ungeprüft, und beim Anruf aus der Buchhaltung, deren Warenwirtschaftssystem gerade hängt, hebt in der eigenen Firma keiner mehr ab.",
+      "Ein Viertel der Unternehmen erhält auf ausgeschriebene IT-Stellen praktisch keine Bewerbungen. Viele Mittelständler stellen die Frage deshalb anders herum und suchen nicht mehr nach jemandem, den sie einstellen, sondern nach einem Dienstleister, der den Betrieb übernimmt."
+    ],
+    "ctaLabel": "Jetzt IT-Outsourcing beauftragen!",
+    "image": "/assets/img/ratgeber/it-outsourcing.webp",
+    "imageAlt": "Offene Serverschränke mit Netzwerkkabeln in einem Rechenzentrum"
+  },
+  "summary": {
+    "title": "Das Wichtigste zum IT-Outsourcing in Kürze",
+    "body": "<ul><li><a href=\"/services/it-abteilung-outsourcen\">IT-Outsourcing</a> bedeutet, dass ein externer Dienstleister Betrieb, Wartung und Support der IT übernimmt, ganz oder in Teilen.</li><li>Vier Modelle sind gängig, angefangen bei einer einzelnen ausgelagerten Aufgabe, am weitesten reicht der komplette IT-Betrieb.</li><li>Seit dem 6. Dezember 2025 verpflichtet das NIS2-Umsetzungsgesetz, die deutsche Umsetzung der EU-Richtlinie zur Netz- und Informationssicherheit, rund 29.500 Einrichtungen dazu, auch ihre IT-Dienstleister auf Sicherheitsmaßnahmen festzulegen.</li><li>Die Verantwortung wandert nicht mit, sie bleibt beim Auftraggeber und seiner Geschäftsleitung.</li></ul>"
+  },
+  "sections": [
+    {
+      "title": "IT-Outsourcing heißt, den Betrieb abzugeben und die Verantwortung zu behalten",
+      "body": "<p>Ein externer Dienstleister übernimmt Betrieb, Überwachung, Wartung und Anwendersupport von IT-Systemen, entweder für einzelne Bereiche oder für die gesamte Infrastruktur, und Ihr Unternehmen kauft diese Leistung ein, ohne dafür eigenes Personal vorzuhalten.</p><p>Nicht jede eingekaufte IT fällt darunter. Ihr Microsoft-365-Abonnement ist ein Softwarekauf, Ihr Cloud-Speicher eine Infrastrukturmiete, und in beiden Fällen bleibt die Frage offen, wer die Systeme betreibt und wer haftet, wenn sie ausfallen.</p><p>Von IT-Outsourcing spricht man erst, wenn ein Dienstleister dauerhaft für Betrieb und Verfügbarkeit einsteht, mit vereinbarten Reaktionszeiten und einem benannten Ansprechpartner auf beiden Seiten.</p><p>Der zweite Teil der Definition wird im Mittelstand oft überlesen und später teuer. Die rechtliche und organisatorische Verantwortung für die IT verlässt Ihr Unternehmen nämlich auch dann nicht, wenn ein Dienstleister sämtliche Systeme betreibt und sämtliche Zugänge verwaltet. Absichern lässt sie sich. Abgeben nicht.</p>"
+    },
+    {
+      "title": "Vier Modelle von der einzelnen Aufgabe bis zur kompletten IT",
+      "body": "<p>Zwischen „alles selbst machen\" und „alles abgeben\" sitzen zwei Zwischenstufen, die im Mittelstand häufiger vorkommen als die beiden Extreme. Welche zu Ihnen passt, hängt daran, wie viel eigenes IT-Personal Sie beschäftigen, wie kritisch Ihre Systeme für den Tagesbetrieb sind und wie viel Steuerung Sie selbst leisten wollen.</p>",
+      "comparison": {
+        "columns": {
+          "model": "Modell",
+          "provider": "Der Dienstleister übernimmt",
+          "internal": "Im Haus bleibt",
+          "suitable": "Passt zu"
+        },
+        "rows": [
+          {
+            "model": "Outtasking",
+            "provider": "einzelne abgegrenzte Aufgaben, etwa Backup-Kontrolle oder Firewall-Wartung",
+            "internal": "Strategie, Anwenderbetreuung, alles Übrige",
+            "suitable": "Unternehmen mit eigener IT-Kraft, die Lastspitzen abfedern wollen"
+          },
+          {
+            "model": "Co-Managed IT",
+            "provider": "Betrieb und Überwachung gemeinsam mit der internen IT, nach fest abgestimmter Aufgabenteilung",
+            "internal": "Anwendernähe und das Wissen über gewachsene Eigenheiten",
+            "suitable": "ein- oder zweiköpfige IT-Abteilungen ohne Vertretung"
+          },
+          {
+            "model": "Managed Services",
+            "provider": "den laufenden Betrieb definierter Systeme gegen feste monatliche Pauschale, mit Service Level Agreement (SLA)",
+            "internal": "Entscheidungen über Investitionen und Systemauswahl",
+            "suitable": "Unternehmen ohne eigene IT-Abteilung"
+          },
+          {
+            "model": "Full Outsourcing",
+            "provider": "die gesamte IT einschließlich Anwendersupport, häufig samt Hardware",
+            "internal": "Bedarfsplanung und Steuerung des Dienstleisters",
+            "suitable": "Unternehmen, die IT vollständig als Dienstleistung beziehen wollen"
+          }
+        ],
+        "after": "<h3>Onshore, Nearshore oder Offshore</h3><p>Neben dem Modell entscheiden Sie über den Ort. Onshore bedeutet einen Dienstleister im selben Land, Nearshore einen im nahen europäischen Ausland, Offshore einen außerhalb Europas.</p><p>Für mittelständische Unternehmen mit deutschsprachigen Anwendern ist Onshore der Regelfall. Bei den beiden anderen Varianten steigt der Abstimmungsaufwand, und die Datenübermittlung braucht eine eigene rechtliche Grundlage. Ob sich der Preisvorteil trägt, lässt sich vorab nicht sagen. Das hängt daran, wie viel Abstimmung Ihre Systeme täglich verlangen, und nicht jeder Betrieb spart am Ende wirklich.</p>"
+      }
+    },
+    {
+      "title": "Ab wann sich das Auslagern rechnet",
+      "body": "<p>Den Ausschlag gibt die Vertretungsfrage. Was passiert in Ihrem Betrieb, wenn die eine Person ausfällt, die sich mit den Systemen auskennt? Eine Ein-Personen-IT bleibt ohne Vertretung, gleich wie gut die Person ist.</p><h3>Diese Posten gehören in den Vergleich</h3><p>Stellen Sie für den Vergleich nicht das Gehalt der monatlichen Pauschale gegenüber. Auf die interne Seite gehören:</p><ul><li><strong>Personalkosten inklusive Arbeitgeberanteil</strong>, nicht das Bruttogehalt allein</li><li><strong>Vertretung bei Urlaub und Krankheit</strong>, entweder als zweite Kraft oder als eingekaufte Bereitschaft</li><li><strong>Werkzeuge</strong>, also Lizenzen für Monitoring, Backup, Fernwartung und Dokumentation</li><li><strong>Weiterbildung</strong>, die im IT-Bereich jährlich anfällt und nicht optional ist</li><li><strong>Erreichbarkeit außerhalb der Arbeitszeit</strong>, sofern Systeme rund um die Uhr laufen müssen</li><li><strong>Nachbesetzung</strong>, kalkuliert mit den 7,7 Monaten Vakanz aus der Bitkom-Erhebung</li></ul><p>Auf die externe Seite gehören vier Posten: die monatliche Pauschale, die einmaligen Kosten der Übernahme, Ihr eigener Aufwand für die Steuerung des Dienstleisters und alles, was der Vertrag nicht abdeckt.</p><h3>Drei Anzeichen, dass der Zeitpunkt gekommen ist</h3><ul><li>Wartungsarbeiten verschieben sich regelmäßig, weil das Tagesgeschäft dazwischenkommt.</li><li>Wann das letzte Backup zurückgespielt und geprüft wurde, steht nirgends dokumentiert.</li><li>Ein Systemwechsel wird aufgeschoben, weil intern die Kapazität für das Projekt fehlt.</li><li>Sicherheitsupdates laufen, aber die Kontrolle darüber macht niemand zur festen Aufgabe.</li></ul>",
+      "ctaLabel": "Jetzt Erstgespräch vereinbaren"
+    },
+    {
+      "title": "Verfügbarkeit, Fachwissen und planbare Kosten sprechen für den externen Betrieb",
+      "body": "<p><a href=\"https://www.bitkom.org/Presse/Presseinformation/Deutschland-fehlen-IT-Fachkraefte\">109.000 IT-Stellen</a> waren 2025 in Deutschland unbesetzt. 85 Prozent der befragten Unternehmen beklagen einen Mangel an IT-Fachkräften, und 79 Prozent von ihnen erwarten, dass sich die Lage in den kommenden Jahren weiter verschärft statt zu entspannen. Daher starten die meisten Auslagerungen im Mittelstand.</p><h3>Verfügbarkeit, die nicht an einer Person hängt</h3><p>Ein Dienstleister betreut mehrere Kunden mit einem Team. Fällt jemand aus, übernimmt die Kollegin. Für Sie ändert sich nichts: Der vereinbarte Servicezeitraum gilt unabhängig davon, wer beim Dienstleister gerade im Urlaub oder krank ist.</p><p>Laufen Ihre Systeme über die Bürozeiten hinaus, ist das der eigentliche Unterschied. Eine interne Ein-Personen-IT bildet keine Bereitschaft rund um die Uhr ab, jedenfalls nicht über Monate hinweg und nicht, ohne dass die Person darüber irgendwann kündigt.</p><h3>Zugriff auf Wissen, das sich intern nicht lohnt</h3><p>Firewall-Konfiguration, Backup-Architektur, Virtualisierung, <a href=\"/services/sap\">SAP Basis</a> als technischer Unterbau der SAP-Systeme und Cloud-Anbindung sind eigene Fachgebiete. Ihr Unternehmen braucht jedes davon, aber keines in Vollzeit.</p><p>Ein Dienstleister verteilt diese Spezialisierungen über sein Team und über viele Kunden. Sie bezahlen anteilig für Wissen, für das sich in Ihrem Haus keine eigene Stelle rechnen würde. Das ist der eigentliche Größenvorteil.</p><h3>Kosten, die im Voraus feststehen</h3><p>Managed Services rechnet der Dienstleister als monatliche Pauschale je Arbeitsplatz oder je System ab. Aus schwankendem Aufwand wird eine Position im Budget, die Sie zu Jahresbeginn kennen und die nicht von einem Ausfall abhängt.</p><p>Eine <a href=\"https://www.channelpartner.de/article/3966819/lunendonk-konzerne-wollen-umfassende-managed-services.html\">Lünendonk-Befragung</a> aus dem Jahr 2025 zeigt, wohin sich die Erwartungen an Dienstleister verschieben: 77 Prozent der Auftraggeber verlangen nachhaltige Prozessverbesserungen, 69 Prozent spürbar reduzierte Kosten. Befragt wurden allerdings ausschließlich Großunternehmen ab 500 Millionen Euro Umsatz, die Zahlen sind also nicht direkt auf den Mittelstand übertragbar.</p>"
+    },
+    {
+      "title": "Wo das Auslagern schiefgeht",
+      "body": "<p>Die häufigste Enttäuschung beginnt beim Vertrag. Er regelt am Ende etwas anderes, als der Auftraggeber beim Unterschreiben verstanden hatte.</p><p><strong>Abhängigkeit vom Dienstleister.</strong> Ohne dokumentierte Systeme und ohne geregelte Datenrückgabe wird ein Anbieterwechsel zu einem eigenen Projekt, für das Sie Zeit und Budget einplanen müssen, und deshalb gehört eine Exit-Klausel schon in den ersten Vertrag.</p><p><strong>Wissensverlust im eigenen Haus.</strong> Geht das Wissen über die Zusammenhänge der Systeme verloren, fehlt Ihnen die Grundlage, um den Dienstleister zu steuern oder seine Rechnungen zu beurteilen.</p><p><strong>Reaktionszeiten ohne Zusage.</strong> „Wir kümmern uns schnell\" ist keine Vereinbarung. Ohne Zahlen im Service Level Agreement haben Sie im Störungsfall nichts in der Hand.</p><p><strong>Ein Zuschnitt, der nicht passt.</strong> Wer auf Büro-IT spezialisiert ist, betreibt kein SAP-System. Ein Anbieter für Konzernumgebungen wiederum bildet die Abläufe eines Fünfzig-Personen-Betriebs nur mit Mühe ab.</p>"
+    },
+    {
+      "title": "NIS2 und DSGVO nehmen die Geschäftsleitung in die Pflicht",
+      "body": "<p>Seit dem 6. Dezember 2025 ist das NIS2-Umsetzungsgesetz in Kraft, verkündet am 5. Dezember 2025 im Bundesgesetzblatt. Das Bundesamt für Sicherheit in der Informationstechnik (BSI) beaufsichtigt damit rund 29.500 Einrichtungen. Zuvor waren es etwa 4.500.</p><h3>Ob Ihr Unternehmen betroffen ist, entscheidet die Größenschwelle</h3><p>Nach § 28 Absatz 2 Nummer 3 des BSI-Gesetzes (BSIG) ist eine wichtige Einrichtung, wer in einem der aufgeführten Sektoren tätig ist. Hinzu kommen müssen mindestens 50 Beschäftigte oder ein Jahresumsatz und eine Jahresbilanzsumme von jeweils über 10 Millionen Euro.</p><p>Für besonders wichtige Einrichtungen liegt die Schwelle bei 250 Beschäftigten beziehungsweise über 50 Millionen Euro Umsatz und zugleich mehr als 43 Millionen Euro Bilanzsumme. Betreiber kritischer Anlagen gelten immer als besonders wichtig.</p><p>Betroffene Einrichtungen müssen sich nach § 33 Absatz 1 BSIG binnen drei Monaten beim BSI registrieren. Für Unternehmen, die am 6. Dezember 2025 bereits betroffen waren, ist diese Frist am 6. März 2026 abgelaufen.</p><p>Das BSI weist darauf hin und fordert weiterhin zur Registrierung auf. Zum 30. Juni 2026 waren 17.729 Einrichtungen registriert, also gut die Hälfte der erwarteten Zahl.</p><h3>Ausgelagerte IT ist ausdrücklich mitgemeint</h3><p>§ 30 Absatz 2 Satz 2 Nummer 4 BSIG zählt die „Sicherheit der Lieferkette einschließlich sicherheitsbezogener Aspekte der Beziehungen zu unmittelbaren Anbietern oder Diensteanbietern\" zu den Mindestmaßnahmen. Übersetzt heißt das, dass Sie Ihren IT-Dienstleister vertraglich auf Sicherheitsmaßnahmen verpflichten und sich deren Einhaltung nachweisen lassen müssen.</p><p>Das BSI stellt in seinen <a href=\"https://www.bsi.bund.de/DE/Themen/Regulierte-Wirtschaft/NIS-2-regulierte-Unternehmen/NIS-2-Pflichten/nis-2-pflichten_node.html\">Erläuterungen zu den NIS-2-Pflichten</a> klar, dass es mit einem Vertrag nicht getan ist und die Geschäftsleitung in der Pflicht bleibt, das Risikomanagement selbst zu steuern.</p><p>§ 38 BSIG verpflichtet die Geschäftsleitung, die Risikomanagementmaßnahmen umzusetzen und ihre Umsetzung zu überwachen sowie regelmäßig an Schulungen zu Cyberrisiken teilzunehmen. Verletzt sie diese Pflichten, haftet sie ihrer eigenen Einrichtung für schuldhaft verursachte Schäden nach den gesellschaftsrechtlichen Regeln der jeweiligen Rechtsform.</p><h3>Der Auftragsverarbeitungsvertrag ist keine Formalie</h3><p>Verarbeitet ein IT-Dienstleister personenbezogene Daten, und das tut er beim Betrieb von Mailservern oder Personalsystemen zwangsläufig, braucht es einen Auftragsverarbeitungsvertrag (AVV) nach Artikel 28 der Datenschutz-Grundverordnung (DSGVO).</p><p>Artikel 28 Absatz 3 DSGVO verlangt darin unter anderem die Verarbeitung nur auf dokumentierte Weisung (lit. a) und die Vertraulichkeitsverpflichtung der befugten Personen (lit. b).</p><p>Hinzu kommen die technischen und organisatorischen Maßnahmen nach Artikel 32 DSGVO bzw. Artikel 28 Absatz 3 lit. c DSGVO sowie die Löschung oder Rückgabe der Daten nach Vertragsende (Artikel 28 Absatz 3 lit. g DSGVO).</p><p>Weitere Auftragsverarbeiter darf der Dienstleister nach Artikel 28 Absatz 2 nur mit Ihrer Genehmigung hinzuziehen.</p><h3>Für den Finanzsektor kommt DORA hinzu</h3><p>Unternehmen aus dem Finanzsektor beachten zusätzlich die Verordnung (EU) 2022/2554, kurz DORA. Sie gilt seit dem 17. Januar 2025 und stellt eigene Anforderungen an das Management von Risiken durch IT-Drittdienstleister.</p>",
+      "ctaLabel": "Jetzt Erstgespräch vereinbaren"
+    },
+    {
+      "title": "Diese Punkte gehören in den Vertrag",
+      "body": "<p>Ein belastbarer Vertrag beantwortet vor Ihrer Unterschrift, was im Störungsfall passiert. Die folgenden Punkte lassen sich abhaken:</p><ul><li><strong>Reaktions- und Wiederherstellungszeit getrennt benannt.</strong> Eine Reaktionszeit von einer Stunde sagt nichts darüber, wann das System wieder läuft.</li><li><strong>Servicezeiten und Erreichbarkeit</strong> mit Uhrzeiten, Wochentagen und einer Regelung für Feiertage.</li><li><strong>Eskalationsweg</strong> mit Namen und Telefonnummer, nicht nur mit einer Ticket-Adresse.</li><li><strong>Leistungsabgrenzung.</strong> Was ist in der Pauschale enthalten, was wird nach Aufwand abgerechnet?</li><li><strong>Auftragsverarbeitungsvertrag</strong> samt Liste der weiteren Auftragsverarbeiter und Beschreibung der Schutzmaßnahmen.</li><li><strong>Nachweise zur Lieferkettensicherheit</strong>, sofern das Unternehmen unter NIS2 fällt.</li><li><strong>Exit-Regelung</strong> mit Fristen, Datenformat für die Rückgabe und Pflicht zur aktuellen Dokumentation.</li></ul><p>Der letzte Punkt wird beim Vertragsschluss am häufigsten übersprungen und beim Wechsel am teuersten.</p>"
+    },
+    {
+      "title": "So läuft die Übergabe ab",
+      "body": "<p>Am Anfang steht eine Bestandsaufnahme, am Ende ein Regelbetrieb ohne Rückfragen. Dazwischen liegen fünf Phasen, deren Dauer sich weniger nach dem Umfang der Systeme richtet als danach, wie vollständig Ihre bestehende IT dokumentiert ist und wie schnell alle Zugangsdaten zusammenkommen.</p><ol><li><strong>Bestandsaufnahme.</strong> Der Dienstleister erfasst Systeme, Lizenzen, Verträge, Zugänge und offene Baustellen. Ergebnis ist eine Dokumentation, die es in vielen Betrieben vorher nicht gab.</li><li><strong>Zieldefinition und Vertrag.</strong> Leistungsumfang, Servicezeiten, Reaktionszeiten und Abgrenzung werden festgelegt, dazu der Auftragsverarbeitungsvertrag.</li><li><strong>Technische Übernahme.</strong> Monitoring, Backup-Überwachung und Fernwartung werden eingerichtet, Zugänge übertragen, Notfallkontakte hinterlegt.</li><li><strong>Erhöhte Aufmerksamkeit.</strong> In den ersten Wochen nach der Übernahme laufen kürzere Abstimmungen, weil in dieser Zeit die Eigenheiten der gewachsenen Umgebung auffallen.</li><li><strong>Regelbetrieb.</strong> Feste Ansprechpartner, regelmäßige Berichte und ein wiederkehrender Termin, in dem offene Punkte und geplante Investitionen besprochen werden.</li></ol><h3>Was die Übergabe aufhält</h3><p>Verzögerungen entstehen meist an derselben Stelle. Fehlende Zugangsdaten und undokumentierte Sonderlösungen aus früheren Jahren halten die Übernahme auf, und beides können Sie schon vor Vertragsbeginn zusammentragen, ohne dass es Sie etwas kostet.</p>"
+    },
+    {
+      "title": "Woran Sie einen tragfähigen Anbieter erkennen",
+      "body": "<p>Achten Sie im Erstgespräch darauf, was ein Anbieter ablehnt. Wer jede Anforderung bejaht, hat entweder ein sehr breites Team oder noch nicht zugehört. Diese Punkte lassen sich vor der Beauftragung klären:</p><ul><li><strong>Referenzen aus vergleichbarer Größenordnung.</strong> Ein Dienstleister mit ausschließlich Konzernkunden arbeitet nach anderen Abläufen als ein Mittelständler sie braucht.</li><li><strong>Nachweisbare Zuständigkeit für die eingesetzten Systeme</strong>, insbesondere bei Spezialanwendungen wie Warenwirtschaft, Branchensoftware oder SAP.</li><li><strong>Ein fester Ansprechpartner mit Namen</strong> und kurze Entscheidungswege, damit Sie im Störungsfall bei jemandem landen, der Ihre Umgebung kennt.</li><li><strong>Eigene Erreichbarkeit im Notfall</strong>, geregelt und nicht von der Anwesenheit einzelner Personen abhängig.</li><li><strong>Bereitschaft, den Bestand zuerst aufzunehmen</strong>, bevor ein Angebot geschrieben wird.</li></ul><p>Wir bei der GIM GmbH in Norderstedt betreuen mittelständische Unternehmen in Hamburg und deutschlandweit beim <a href=\"/services/it-infrastrukturmanagement\">IT-Infrastrukturmanagement</a> und übernehmen auf Wunsch den vollständigen Betrieb, wenn Sie Ihre <a href=\"/services/it-abteilung-outsourcen\">IT-Abteilung outsourcen</a> möchten. Was außerhalb unseres Zuschnitts liegt, benennen wir im Erstgespräch.</p><h3>Sonderfall SAP: Der Basisbetrieb verlangt eigene Nachweise</h3><p>Ein SAP-System stellt andere Anforderungen als eine Büro-IT. Zur SAP-Basis gehören Aufgaben, die mit der fachlichen Anwendung wenig zu tun haben:</p><ul><li>Systemkopien für Test- und Entwicklungsumgebungen</li><li>Mandantenpflege und Berechtigungen auf Systemebene</li><li>Kernel- und Support-Package-Updates</li><li>Betrieb und Überwachung der Datenbank</li></ul><p>Fragen Sie deshalb bei der Anbieterauswahl nach der Trennung. Betreut der Dienstleister die technische Seite, die fachliche oder beide? Wir verantworten den technischen Betrieb einschließlich <a href=\"/services/sap/s4hana-migration\">S/4HANA-Migration</a>, nicht die fachliche Ausgestaltung der einzelnen Anwendungen.</p>",
+      "ctaLabel": "Jetzt Erstgespräch vereinbaren"
+    }
+  ],
+  "faq": {
+    "title": "FAQ zum IT-Outsourcing",
+    "items": [
+      {
+        "question": "Was kostet IT-Outsourcing?",
+        "answer": "<p>Der Preis hängt von der Zahl der Arbeitsplätze, den betreuten Systemen und den vereinbarten Servicezeiten ab. Üblich sind eine monatliche Pauschale je Arbeitsplatz oder je System plus einmalige Kosten für die Übernahme. Belastbar wird die Zahl erst nach der Bestandsaufnahme, weil sich vorher nicht überblicken lässt, was tatsächlich betrieben werden muss.</p>"
+      },
+      {
+        "question": "Ab welcher Unternehmensgröße lohnt es sich, die IT-Abteilung zu outsourcen?",
+        "answer": "<p>Eine feste Schwelle gibt es nicht, weil der Anlass im Mittelstand meist die fehlende Vertretung ist und dieses Risiko schon bei zwanzig Arbeitsplätzen besteht, sobald der IT-Betrieb an einer einzigen Person hängt.</p>"
+      },
+      {
+        "question": "Verliert unser Unternehmen die Kontrolle über die eigene IT?",
+        "answer": "<p>Nein, sofern der Vertrag die Steuerung regelt. Entscheidungen über Investitionen, Systemauswahl und Datenzugriff bleiben bei Ihnen, die rechtliche Verantwortung ohnehin. Verloren geht die Kontrolle an einer anderen Stelle. Sie liegt dort, wo Dokumentation und Zugangsdaten ausschließlich beim Dienstleister gepflegt werden. Verlangen Sie die Dokumentation deshalb regelmäßig ab.</p>"
+      },
+      {
+        "question": "Wie lange dauert der Wechsel zu einem externen Dienstleister?",
+        "answer": "<p>Zwischen der ersten Bestandsaufnahme und dem störungsfreien Regelbetrieb liegen mehrere Wochen bis einige Monate, wobei der Umfang der Systemlandschaft weniger ins Gewicht fällt als die Frage, wie vollständig die bestehende Umgebung dokumentiert ist und ob alle Zugangsdaten vorliegen.</p>"
+      },
+      {
+        "question": "Fällt unser Unternehmen unter NIS2, und was bedeutet das für ausgelagerte IT?",
+        "answer": "<p>Sektor und Größe nach § 28 BSIG geben den Ausschlag. Fällt das Unternehmen darunter, muss es seine IT-Dienstleister vertraglich auf Sicherheitsmaßnahmen verpflichten und deren Einhaltung nachweisen können. Die Pflicht bleibt beim Auftraggeber, auch bei vollständig ausgelagerter IT.</p>"
+      },
+      {
+        "question": "Können wir auch nur Teile der IT auslagern?",
+        "answer": "<p>Ja. Genau dafür sind Outtasking und Co-Managed IT gedacht: Der Dienstleister übernimmt abgegrenzte Aufgaben wie Backup-Überwachung oder Firewall-Wartung, während die interne IT-Kraft die Anwenderbetreuung behält.</p>"
+      }
+    ]
+  },
+  "note": "Dieser Beitrag gibt allgemeine Informationen zum Stand August 2026 und ersetzt keine Prüfung des Einzelfalls, weil Betroffenheit und Pflichten von Sektor, Größe und Systemlandschaft abhängen. Wie sich das für Ihr Unternehmen darstellt, klären wir im Gespräch."
+}

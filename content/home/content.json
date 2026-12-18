@@ -83,5 +83,41 @@
     "title": "Einblicke aus der GIM",
     "allLabel": "Alle Artikel",
     "readLabel": "Artikel lesen"
+  },
+  "partnerShowcase": {
+    "title": "Unsere Partner",
+    "description": "",
+    "partners": [
+      {
+        "name": "Microsoft",
+        "logo": "/assets/img/partners/microsoft.png",
+        "url": "https://learn.microsoft.com/de-de/partner-center/membership/intro-to-cloud-partner-program-membership"
+      },
+      {
+        "name": "SYNAXON",
+        "logo": "/assets/img/partners/synaxon.svg",
+        "url": "https://synaxon.com/de-de/partner-werden/"
+      },
+      {
+        "name": "Cloud Factory",
+        "logo": "/assets/img/partners/cloud-factory.svg",
+        "url": "https://cloudfactorygroup.com/de/warum-cloud-factory/partner-benefits"
+      },
+      {
+        "name": "Pax8",
+        "logo": "/assets/img/partners/pax8.png",
+        "url": "https://www.pax8.com/de-de/pax8-voyager-alliance/"
+      },
+      {
+        "name": "TP-Link",
+        "logo": "/assets/img/partners/tp-link.svg",
+        "url": "https://partner.tp-link.com/de/"
+      },
+      {
+        "name": "Patch My PC",
+        "logo": "/assets/img/partners/patchmypc.png",
+        "url": "https://patchmypc.com/partner/"
+      }
+    ]
   }
 }

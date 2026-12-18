@@ -1,8 +1,6 @@
-<script setup lang="ts">
-</script>
-
+<!-- Optionale, derzeit nicht eingebundene CORESZON-Trainingsinhalte. -->
 <template>
-  <div class="coreszon-info font-sans leading-relaxed text-gray-900 mx-auto p-2">
+  <div class="coreszon-info font-sans leading-relaxed text-foreground mx-auto p-2">
     <!-- Header Section -->
     <section class="intro py-8">
       <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
@@ -14,7 +12,7 @@
               href="https://www.coreszon.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-blue-600 hover:underline"
+              class="text-link-blue hover:underline"
             >
               CORESZON?
               <span class="sr-only">(öffnet in neuem Tab)</span>
@@ -71,7 +69,7 @@
               href="https://coreszon.com/de/uber-uns/die-garten-methode/"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-blue-600 hover:underline"
+              class="text-link-blue hover:underline"
             >
               Die Garten-Methode
               <span class="sr-only">(öffnet in neuem Tab)</span>
@@ -80,7 +78,7 @@
 
           <p class="text-base">Fünf einfache Techniken, die helfen:</p>
 
-          <ul class="space-y-3 text-base text-gray-700">
+          <ul class="space-y-3 text-base text-medium">
             <li class="flex items-center gap-3">
               <!-- Fokus: Zielscheibe mit Pfeil -->
               <svg
@@ -180,7 +178,7 @@
             </li>
           </ul>
 
-          <p class="text-gray-800 font-medium text-base mt-4">
+          <p class="text-strong font-medium text-base mt-4">
             Drei zentrale Wirkfaktoren:
             <strong>Wissen</strong>. <strong>Sicherheit</strong>. <strong>Verbundenheit</strong>.
             <br />
@@ -191,7 +189,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="cta py-16 text-gray-800">
+    <section class="cta py-16 text-strong">
       <div class="container mx-auto max-w-6xl">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start text-left">
           <!-- Format & Ablauf -->
@@ -204,7 +202,7 @@
             <p class="mt-4 text-base">
               Ideal für Führungskräfte & Mitarbeitende in kleinen und mittleren Unternehmen.
             </p>
-            <p class="italic text-gray-600 text-base mt-2">
+            <p class="italic text-soft text-base mt-2">
               Praxisnah, kultursensibel, evidenzbasiert
             </p>
           </div>

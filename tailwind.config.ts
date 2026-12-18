@@ -3,11 +3,13 @@ import { addDynamicIconSelectors } from "@iconify/tailwind";
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./components/**/*.{js,vue,ts}",
     "./layouts/**/*.vue",
     "./pages/**/*.vue",
     "./data/pages/**/*.json",
+    "./content/**/*.json",
     "./utils/**/*.{js,ts}",
     "./plugins/**/*.{js,ts}",
     "./app.vue",
@@ -35,14 +37,24 @@ const config: Config = {
         body: ["Roboto", ...defaultTheme.fontFamily.sans],
       },
       colors: {
-        // barrierefreundlicheres Grün mit ausreichendem Kontrast zu Weiß
-        primary: "#63A930",
-        secondary: "#676662",
-        accent: "#6BB836", // nur für Deko, nicht als Text auf weiß
-      },
-      fontSize: {
-        base: "1rem",    // 16px
-        lg: "1.125rem",  // 18px
+        // Semantische Farbwerte aus assets/css/main.css (Hell- und Dunkelmodus)
+        primary: "rgb(var(--theme-primary) / <alpha-value>)",
+        secondary: "rgb(var(--theme-secondary) / <alpha-value>)",
+        accent: "rgb(var(--theme-accent) / <alpha-value>)",
+        brand: "rgb(var(--theme-brand) / <alpha-value>)",
+        surface: "rgb(var(--theme-surface) / <alpha-value>)",
+        "surface-muted": "rgb(var(--theme-surface-muted) / <alpha-value>)",
+        "surface-hover": "rgb(var(--theme-surface-hover) / <alpha-value>)",
+        line: "rgb(var(--theme-line) / <alpha-value>)",
+        outline: "rgb(var(--theme-outline) / <alpha-value>)",
+        foreground: "rgb(var(--theme-foreground) / <alpha-value>)",
+        muted: "rgb(var(--theme-muted) / <alpha-value>)",
+        subtle: "rgb(var(--theme-subtle) / <alpha-value>)",
+        soft: "rgb(var(--theme-text-soft) / <alpha-value>)",
+        medium: "rgb(var(--theme-text-medium) / <alpha-value>)",
+        strong: "rgb(var(--theme-text-strong) / <alpha-value>)",
+        "link-blue": "rgb(var(--theme-link-blue) / <alpha-value>)",
+        "footer-surface": "rgb(var(--theme-footer) / <alpha-value>)",
       },
     },
   },
@@ -50,26 +62,6 @@ const config: Config = {
     require("@tailwindcss/typography"),
     addDynamicIconSelectors(),
 
-    // eigenes Plugin für :root-Variablen & Basis-Styles
-    function ({ addBase, theme }) {
-      const bodyFont = theme("fontFamily.body");
-
-      addBase({
-        ":root": {
-          "--color-primary": theme("colors.primary"),
-          "--color-secondary": theme("colors.secondary"),
-        },
-        body: {
-          fontFamily: Array.isArray(bodyFont) ? bodyFont.join(", ") : (bodyFont as string),
-          color: theme("colors.secondary"),
-          backgroundColor: "#ffffff",
-        },
-        "a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible": {
-          outline: `2px solid ${theme("colors.primary")}`,
-          outlineOffset: "2px",
-        },
-      });
-    },
   ],
 };
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Eine Liste für kompakte Aufzählungen und zweispaltige Leistungskarten.
 const props = withDefaults(
   defineProps<{
     items: string[];
@@ -16,7 +17,7 @@ const props = withDefaults(
       v-for="item in props.items"
       :key="item"
       class="flex items-start gap-3 leading-relaxed text-secondary"
-      :class="props.variant === 'cards' ? 'rounded-2xl border border-black/10 bg-white p-5' : ''"
+      :class="props.variant === 'cards' ? 'rounded-lg border border-line bg-surface p-5' : ''"
     >
       <svg
         class="mt-1 h-5 w-5 shrink-0 text-primary"

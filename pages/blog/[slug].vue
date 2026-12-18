@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Einzelner Blogbeitrag; Entwürfe und unbekannte URLs liefern einen Fehler.
 import { useSeoMeta } from '~/composables/seo'
 import page from '~/data/pages/blog.json'
 
@@ -24,48 +25,25 @@ useSeoMeta(
 </script>
 
 <template>
-  <LayoutContainer>
-    <article v-if="post" class="mx-auto max-w-4xl py-12 sm:py-16">
-      <NuxtLink
-        to="/blog"
-        class="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-secondary transition hover:text-primary"
-      >
+  <div v-if="post">
+    <Breadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title }]" />
+    <LayoutContainer as="article">
+      <PageIntro :eyebrow="category" :title="post.title">
+        <template v-if="date" #meta>
+          <time :datetime="date" class="ml-3 font-normal tracking-normal text-muted">{{ formatBlogDate(date) }}</time>
+        </template>
+        <p v-if="post.description">{{ post.description }}</p>
+      </PageIntro>
+
+      <figure v-if="image" class="mb-10 max-w-4xl overflow-hidden rounded-lg bg-surface-hover">
+        <img :src="image" :alt="imageAlt" class="h-auto w-full object-cover" decoding="async" />
+      </figure>
+      <ArticleBody :entry="post" />
+
+      <NuxtLink to="/blog" class="mt-10 inline-flex items-center gap-2 text-sm font-semibold hover:text-primary">
         <span aria-hidden="true">←</span>
         {{ page.backLabel }}
       </NuxtLink>
-
-      <header class="mb-10 border-b border-gray-200 pb-10">
-        <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-secondary">
-          <span class="font-semibold uppercase tracking-wide text-primary">{{ category }}</span>
-          <span aria-hidden="true">•</span>
-          <time :datetime="date">{{ formatBlogDate(date) }}</time>
-        </div>
-
-        <h1 class="mb-5 max-w-3xl">{{ post.title }}</h1>
-        <p v-if="post.description" class="mb-0 max-w-3xl text-left text-lg leading-8 text-secondary">
-          {{ post.description }}
-        </p>
-      </header>
-
-      <figure v-if="image" class="mb-12 overflow-hidden rounded-2xl bg-gray-100">
-        <img
-          :src="image"
-          :alt="imageAlt"
-          class="h-auto w-full object-cover"
-          decoding="async"
-        />
-      </figure>
-
-      <ContentRenderer
-        :value="post"
-        class="blog-prose prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-secondary prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl"
-      />
-    </article>
-  </LayoutContainer>
+    </LayoutContainer>
+  </div>
 </template>
-
-<style scoped>
-.blog-prose :deep(p) {
-  text-align: left;
-}
-</style>

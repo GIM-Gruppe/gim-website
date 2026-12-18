@@ -1,8 +1,8 @@
 <script setup lang="ts">
+// SAP-Übersicht aus der gemeinsamen Leistungsdatei.
 import { useSeoMeta } from '~/composables/seo'
 import data from '~/content/services/content.json'
 
-definePageMeta({ documentDriven: { page: false, surround: false } })
 useSeoMeta(data.sapSeo.title, data.sapSeo.description)
 const service = data.services.find(item => item.name === 'sap')
 </script>
@@ -14,15 +14,14 @@ const service = data.services.find(item => item.name === 'sap')
       { label: 'SAP Basis' }
     ]" />
     <LayoutContainer>
-      
       <withProductScreenshotPanel
         :title="service.title"
         :subtitle="service.subtitle"
         :description="service.description"
-        :image=" service.image"
+        :image="service.image"
         :imagealt="service.imagealt"
         :features="service.subservice"
-      ></withProductScreenshotPanel>
+      />
     </LayoutContainer>
   </div>
   <LayoutContainer v-else class="py-8">
