@@ -103,7 +103,7 @@ watch(() => route.fullPath, closeMenu);
         </span>
       </NuxtLink>
 
-      <!-- Desktop: Dropdown bleibt per Tastatur und Klick bedienbar. -->
+      <!-- Desktop -->
       <nav class="hidden xl:flex items-center gap-3" aria-label="Hauptnavigation">
         <div v-for="(item, index) in menuitems" :key="index" class="relative group shrink-0">
           <div v-if="item.children" class="relative"
@@ -126,7 +126,7 @@ watch(() => route.fullPath, closeMenu);
                   class="w-4 h-4 transform transition-transform duration-300"
                   :class="{ 'rotate-180': submenuOpen === index }"
                   fill="none"
-                  stroke="currentColor"
+                  stroke="currentColor"                                   
                   viewBox="0 0 24 24"
                 >
                   <path
@@ -155,7 +155,7 @@ watch(() => route.fullPath, closeMenu);
             </ul>
           </div>
 
-          <NuxtLink @click="closeMenu" v-else :to="item.path" class="text-secondary hover:text-primary text-sm" exact-active-class="!text-primary font-semibold">
+          <NuxtLink @click="closeMenu" v-else :to="item.path" class="text-secondary hover:text-primary text-sm" :target="item.path.startsWith('http') ? '_blank' : '_self'" exact-active-class="!text-primary font-semibold">
             {{ item.title }}
           </NuxtLink>
         </div>
@@ -182,7 +182,7 @@ watch(() => route.fullPath, closeMenu);
       </div>
     </div>
 
-    <!-- Mobil: normale Navigation, keine zweite Datenquelle. -->
+    <!-- Mobil -->
     <nav
       v-show="open"
       id="mobile-navigation"
